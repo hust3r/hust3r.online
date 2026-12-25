@@ -826,6 +826,11 @@
                     </div>
                     <div class="card-title">Reddit</div>
                 </a>
+
+                <button class="card" onclick="openModal('view-hmp')">
+                    <div class="card-icon">👑</div>
+                    <div class="card-title">Hollow Monarch Project</div>
+                </button>
             </div>
         </div>
 
@@ -920,6 +925,18 @@
                         Otwórz pełny profil w Steam &rarr;
                     </a>
 
+                    <div class="modal-actions">
+                        <button class="close-btn" onclick="closeModal()">Zamknij</button>
+                    </div>
+                </div>
+
+                <!-- Widok 6: Hollow Monarch Project -->
+                <div id="view-hmp" class="modal-view">
+                    <h2>Hollow Monarch Project</h2>
+                    <div class="project-list">
+                        <a class="project-btn" style="display:block;text-decoration:none;box-sizing:border-box" href="https://discord.gg/z8pwBvhNy7" target="_blank" rel="noopener noreferrer">1. Discord</a>
+                        <a class="project-btn" style="display:block;text-decoration:none;box-sizing:border-box" href="#" onclick="openMenuTest(); return false;">2. Menu test</a>
+                    </div>
                     <div class="modal-actions">
                         <button class="close-btn" onclick="closeModal()">Zamknij</button>
                     </div>
@@ -1132,5 +1149,81 @@
             });
         }
     </script>
+<!-- MENU TEST: wklej cały kod menu w pustą linię między znacznikami textarea -->
+<textarea id="menu-test-code" hidden>
+<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;user-select:none}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;background:radial-gradient(circle at 50% 40%,#151214,#09080a 55%,#020203);color:#d4cbb8;font-family:Cinzel,serif;text-align:center}
+h1,h2{font-family:'Cinzel Decorative',serif;color:#e6d3a7;text-transform:uppercase;letter-spacing:.14em;text-shadow:0 0 14px #c8a25880,0 0 30px #6b141499}
+h1{font-size:clamp(32px,8vw,68px);margin:8px 0}
+p{color:#9e9482;letter-spacing:.2em;font-size:12px}
+button,select{font:600 14px Cinzel,serif;color:#d4cbb8;cursor:pointer}
+button{display:block;width:100%;max-width:360px;margin:7px auto;padding:14px;text-transform:uppercase;letter-spacing:.2em;border:0;border-block:1px solid #c8a25830;background:linear-gradient(90deg,transparent,#14101299,transparent)}
+button:hover,button:focus{outline:0;color:#fff2d6;border-color:#c8a258aa;background:linear-gradient(90deg,transparent,#6b141473,transparent)}
+dialog{width:min(92vw,480px);background:#121014;color:#d4cbb8;border:1px solid #c8a25859;border-radius:6px;padding:24px}
+dialog::backdrop{background:#030305d9}
+label{display:block;margin:14px 0;font-size:12px}
+input,select{width:100%;margin-top:6px;accent-color:#c8a258;background:#0a090c}
+#toast{position:fixed;top:60px;color:#e6d3a7}
+</style></head><body>
+<svg width="80" viewBox="0 0 100 70" fill="#6b141448" stroke="#c8a258" stroke-width="2.5"><path d="M12 56L6 20L28 36L50 6L72 36L94 20L88 56ZM18 62H82"/></svg>
+<h1>Hollow Monarch</h1><p>KORONA Z POPIOŁÓW I CIENIA</p>
+<nav style="width:100%">
+<button onclick="toast('Rozpoczynanie nowej rozgrywki...')">Rozpocznij grę</button>
+<button onclick="load.showModal()">Wczytaj grę</button>
+<button onclick="settings.showModal()">Ustawienia</button>
+<button onclick="quit.showModal()">Wyjście</button>
+</nav>
+<p>W/S, ↑↓ nawigacja • ENTER wybierz • ESC powrót<br>v0.1.0-alpha</p>
+<div id="toast"></div>
+<dialog id="load"><h2>Wczytaj grę</h2>
+<button onclick="pick('Katedra Popiołów')">Slot 1 • Katedra Popiołów<br><small>Poziom 18 • 06:42:15</small></button>
+<button onclick="pick('Krypty Zapomnianych')">Slot 2 • Krypty Zapomnianych<br><small>Poziom 9 • 02:18:04</small></button>
+<p>Slot 3 • Pusty zapis</p><button onclick="load.close()">Powrót</button></dialog>
+<dialog id="settings"><h2>Ustawienia PC</h2>
+<label>Tryb wyświetlania<select><option>Pełny ekran</option><option>Bezramkowe</option><option>W oknie</option></select></label>
+<label>Rozdzielczość<select><option>1920 × 1080</option><option>2560 × 1440</option></select></label>
+<label>Głośność ogólna<input type="range" value="70"></label>
+<label>Muzyka<input type="range" value="60"></label>
+<label>Czułość myszy<input type="range" min="1" max="30" value="12"></label>
+<button onclick="settings.close();toast('Zapisano ustawienia')">Zapisz</button><button onclick="settings.close()">Anuluj</button></dialog>
+<dialog id="quit"><h2>Opuszczasz królestwo?</h2><p>Niezapisany postęp zostanie utracony w mroku.</p>
+<button onclick="quit.close();toast('Symulacja wyjścia z gry')">Wyjdź</button><button onclick="quit.close()">Pozostań</button></dialog>
+<script>
+const [load,settings,quit]=['load','settings','quit'].map(id=>document.getElementById(id));
+const items=[...document.querySelectorAll('nav button')];
+let t,i=0;
+function toast(m){const e=document.getElementById('toast');e.textContent=m;clearTimeout(t);t=setTimeout(()=>e.textContent='',3000)}
+function pick(n){load.close();toast('Wczytywanie: '+n)}
+items.forEach((b,n)=>{b.onfocus=()=>i=n;b.onmouseenter=()=>b.focus()});
+addEventListener('keydown',e=>{
+if(document.querySelector('dialog[open]'))return;
+const k=e.key.toLowerCase(),d=k==='s'||k==='arrowdown'?1:k==='w'||k==='arrowup'?-1:0;
+if(d){e.preventDefault();i=(i+d+items.length)%items.length;items[i].focus()}
+else if(k==='escape'){e.preventDefault();quit.showModal()}
+});
+items[0].focus();
+</script></body></html>
+</textarea>
+<div id="menu-test" style="display:none;position:fixed;inset:0;z-index:99999;background:#050507">
+    <iframe id="menu-test-frame" title="Menu test" style="width:100%;height:100%;border:0"></iframe>
+    <button onclick="closeMenuTest()" style="position:absolute;top:12px;left:12px;padding:8px 14px;cursor:pointer">← Wróć</button>
+</div>
+<script>
+    function openMenuTest() {
+        const code = document.getElementById('menu-test-code').value.trim();
+        if (!code) { alert('Najpierw wklej kod menu do pliku index.html.'); return; }
+        const frame = document.getElementById('menu-test-frame');
+        frame.srcdoc = code;
+        document.getElementById('menu-test').style.display = 'block';
+        frame.focus();
+    }
+    function closeMenuTest() {
+        document.getElementById('menu-test').style.display = 'none';
+        document.getElementById('menu-test-frame').removeAttribute('srcdoc');
+    }
+</script>
 </body>
 </html>
