@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>HUSTER — Welcome</title>
     <style>
         :root {
@@ -29,13 +29,19 @@
         *::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 999px; }
         *::-webkit-scrollbar-thumb:hover { background: rgba(45, 212, 191, 0.65); }
 
+        html, body {
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            overscroll-behavior: none;
+            touch-action: none;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
             background-color: var(--bg-dark);
-            min-height: 100vh;
             padding: 24px 24px 0 96px;
             color: var(--text-main);
-            overflow-x: hidden;
             position: relative;
         }
 
@@ -56,7 +62,7 @@
             transform: translateY(-50%);
             z-index: 50;
             width: 60px;
-            max-height: calc(100vh - 36px);
+            max-height: calc(100dvh - 36px);
             background: var(--island-bg);
             border: 1px solid rgba(56, 189, 248, 0.28);
             border-radius: 34px;
@@ -73,6 +79,7 @@
                 0 0 32px rgba(45, 212, 191, 0.14);
             transition: width 0.45s cubic-bezier(0.22, 1.25, 0.36, 1), height 0.4s cubic-bezier(0.22, 1.25, 0.36, 1), border-radius 0.35s ease, box-shadow 0.35s ease;
             overflow: hidden;
+            touch-action: pan-y;
             animation: islandEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
@@ -139,6 +146,7 @@
             overflow-y: auto;
             scrollbar-width: none;
             padding: 2px 0;
+            touch-action: pan-y;
         }
         .island-items::-webkit-scrollbar { display: none; }
 
@@ -175,10 +183,7 @@
             pointer-events: none;
         }
 
-        .island-item:hover::after {
-            left: 140%;
-        }
-
+        .island-item:hover::after { left: 140%; }
         .dynamic-island:not(.expanded) .island-item { justify-content: center; padding: 0; }
         .island-item:hover {
             background: rgba(56, 189, 248, 0.14);
@@ -186,10 +191,7 @@
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 14px rgba(56, 189, 248, 0.18);
             transform: translateX(4px) scale(1.02);
         }
-
-        .island-item:active {
-            transform: translateX(2px) scale(0.97);
-        }
+        .island-item:active { transform: translateX(2px) scale(0.97); }
 
         .island-icon {
             width: 32px;
@@ -212,7 +214,6 @@
         }
 
         .island-icon img { width: 22px; height: 22px; object-fit: contain; border-radius: 6px; }
-
         .island-meta { display: none; flex-direction: column; min-width: 0; line-height: 1.25; gap: 2px; }
         .dynamic-island.expanded .island-meta { display: flex; }
         .island-title { font-size: 12px; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -225,7 +226,7 @@
         .page-shell {
             position: relative;
             z-index: 1;
-            min-height: calc(100vh - 24px);
+            height: 100%;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -239,7 +240,7 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 32px 16px;
+            padding: 16px;
             animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
@@ -288,6 +289,7 @@
             width: 100%;
             max-width: 1120px;
             pointer-events: none;
+            flex-shrink: 0;
             animation: rigRise 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
@@ -298,6 +300,7 @@
 
         .scene-svg {
             width: 100%;
+            max-height: 26vh;
             height: auto;
             display: block;
             filter: drop-shadow(0 -8px 30px rgba(45, 212, 191, 0.16));
@@ -307,41 +310,17 @@
         .led-blink-2 { animation: ledPulse 1.05s ease-in-out infinite alternate-reverse; }
         @keyframes ledPulse { from { opacity: 0.25; } to { opacity: 1; } }
 
-        .fan-spin {
-            transform-origin: 434px 91px;
-            animation: spin360 4s linear infinite;
-        }
-        @keyframes spin360 {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
+        .fan-spin { transform-origin: 434px 91px; animation: spin360 4s linear infinite; }
+        @keyframes spin360 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-        .flower-sway {
-            transform-origin: 48px 120px;
-            animation: sway 4.5s ease-in-out infinite alternate;
-        }
-        @keyframes sway {
-            from { transform: rotate(-1.5deg); }
-            to { transform: rotate(1.8deg); }
-        }
+        .flower-sway { transform-origin: 48px 120px; animation: sway 4.5s ease-in-out infinite alternate; }
+        @keyframes sway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.8deg); } }
 
-        .radar-ping {
-            transform-origin: 26px 26px;
-            animation: pingWave 2.8s ease-out infinite;
-        }
-        @keyframes pingWave {
-            0% { transform: scale(0.45); opacity: 0.9; }
-            100% { transform: scale(1.65); opacity: 0; }
-        }
+        .radar-ping { transform-origin: 26px 26px; animation: pingWave 2.8s ease-out infinite; }
+        @keyframes pingWave { 0% { transform: scale(0.45); opacity: 0.9; } 100% { transform: scale(1.65); opacity: 0; } }
 
-        .packet-dot {
-            offset-path: path("M 585 208 C 655 208, 675 186, 745 186");
-            animation: packetFlow 2.2s linear infinite;
-        }
-        .packet-dot-2 {
-            offset-path: path("M 745 186 C 675 186, 655 208, 585 208");
-            animation: packetFlow 2.7s linear infinite 0.9s;
-        }
+        .packet-dot { offset-path: path("M 585 208 C 655 208, 675 186, 745 186"); animation: packetFlow 2.2s linear infinite; }
+        .packet-dot-2 { offset-path: path("M 745 186 C 675 186, 655 208, 585 208"); animation: packetFlow 2.7s linear infinite 0.9s; }
         @keyframes packetFlow {
             0% { offset-distance: 0%; opacity: 0; }
             15% { opacity: 1; }
@@ -353,7 +332,7 @@
         .modal { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(3, 8, 13, 0.86); backdrop-filter: blur(14px); }
         .modal.active { display: flex; justify-content: center; align-items: center; animation: modalIn 0.25s ease forwards; }
         @keyframes modalIn { from { opacity: 0; } to { opacity: 1; } }
-        .modal-content { background: rgba(9, 18, 28, 0.96); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 24px; padding: 28px 22px; text-align: center; max-width: 460px; width: 90%; max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85); animation: popUp 0.3s cubic-bezier(0.22, 1.25, 0.36, 1) forwards; }
+        .modal-content { background: rgba(9, 18, 28, 0.96); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 24px; padding: 28px 22px; text-align: center; max-width: 460px; width: 90%; max-height: 85dvh; display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85); animation: popUp 0.3s cubic-bezier(0.22, 1.25, 0.36, 1) forwards; }
         @keyframes popUp { from { opacity: 0; transform: scale(0.92) translateY(12px); } to { opacity: 1; transform: scale(1) translateY(0); } }
         .modal-view { display: none; flex-direction: column; }
         .modal-view.active-view { display: flex; }
@@ -362,7 +341,7 @@
         .quote-author { text-align: right; color: var(--accent-teal); font-size: 12px; margin-bottom: 20px; }
         .project-btn { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(56, 189, 248, 0.14); color: var(--text-main); padding: 13px 16px; border-radius: 14px; cursor: pointer; text-align: left; margin-bottom: 12px; transition: all 0.2s ease; }
         .project-btn:hover { background: rgba(56, 189, 248, 0.12); border-color: var(--accent-teal); transform: translateX(4px); }
-        .scrollable-desc { overflow-y: auto; text-align: left; padding-right: 8px; color: #94a3b8; font-size: 12px; line-height: 1.6; margin-bottom: 16px; max-height: 45vh; }
+        .scrollable-desc { overflow-y: auto; touch-action: pan-y; text-align: left; padding-right: 8px; color: #94a3b8; font-size: 12px; line-height: 1.6; margin-bottom: 16px; max-height: 45dvh; }
         .changelog-item { border-left: 2px solid var(--accent-teal); padding-left: 12px; margin-bottom: 14px; }
         .changelog-version { color: var(--accent-teal); font-weight: 600; font-size: 12px; margin-bottom: 4px; }
         .changelog-list { list-style: none; font-size: 11px; }
@@ -384,18 +363,18 @@
         .next-btn:hover { background: #0ea5e9; }
         .lightbox { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(2, 6, 10, 0.95); justify-content: center; align-items: center; }
         .lightbox.active { display: flex; }
-        .lightbox-img { max-width: 90%; max-height: 85vh; border-radius: 12px; }
+        .lightbox-img { max-width: 90%; max-height: 85dvh; border-radius: 12px; }
         .lightbox-close { position: absolute; top: 24px; right: 34px; color: #fff; font-size: 36px; cursor: pointer; }
 
         @media (max-width: 680px) {
-            body { padding: 14px 10px 88px 10px; }
-            .page-shell { min-height: calc(100vh - 102px); }
+            body { padding: 12px 10px calc(76px + env(safe-area-inset-bottom)) 10px; }
             .welcome-title { letter-spacing: 6px; }
+            .scene-svg { max-height: 20dvh; }
 
             .dynamic-island {
                 left: 50%;
                 top: auto;
-                bottom: 12px;
+                bottom: calc(10px + env(safe-area-inset-bottom));
                 transform: translateX(-50%);
                 width: min(92vw, 390px);
                 height: 52px;
@@ -429,6 +408,7 @@
                 align-items: center;
                 overflow-x: auto;
                 overflow-y: hidden;
+                touch-action: pan-x;
                 gap: 4px;
                 flex: 1;
                 padding: 0;
@@ -442,16 +422,12 @@
                 border-radius: 50%;
             }
 
-            .dynamic-island:not(.expanded) .island-icon {
-                width: 32px;
-                height: 32px;
-                font-size: 14px;
-            }
+            .dynamic-island:not(.expanded) .island-icon { width: 32px; height: 32px; font-size: 14px; }
 
             .dynamic-island.expanded {
                 width: min(94vw, 360px);
                 height: auto;
-                max-height: 68vh;
+                max-height: 68dvh;
                 flex-direction: column;
                 align-items: stretch;
                 border-radius: 24px;
@@ -459,29 +435,10 @@
                 gap: 6px;
             }
 
-            .dynamic-island.expanded .island-expand-btn {
-                height: 32px;
-            }
-
-            .dynamic-island.expanded .island-items {
-                flex-direction: column;
-                overflow-y: auto;
-                overflow-x: hidden;
-                gap: 4px;
-            }
-
-            .dynamic-island.expanded .island-item {
-                min-height: 38px;
-                padding: 5px 8px;
-                border-radius: 14px;
-            }
-
-            .dynamic-island.expanded .island-icon {
-                width: 28px;
-                height: 28px;
-                font-size: 14px;
-            }
-
+            .dynamic-island.expanded .island-expand-btn { height: 32px; }
+            .dynamic-island.expanded .island-items { flex-direction: column; overflow-y: auto; overflow-x: hidden; touch-action: pan-y; gap: 4px; }
+            .dynamic-island.expanded .island-item { min-height: 38px; padding: 5px 8px; border-radius: 14px; }
+            .dynamic-island.expanded .island-icon { width: 28px; height: 28px; font-size: 14px; }
             .dynamic-island.expanded .island-meta { display: flex; }
             .dynamic-island.expanded .island-expand-label { display: inline; }
         }
@@ -617,7 +574,6 @@
 
                 <line x1="0" y1="258" x2="1120" y2="258" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
 
-                <!-- Flowers on left with gentle sway -->
                 <g transform="translate(52, 138)">
                     <g class="flower-sway">
                         <path d="M48 78 C44 52, 22 36, 10 22" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
@@ -630,7 +586,6 @@
                     <path d="M18 120 L78 120 L68 78 L28 78 Z" fill="#0b2030" stroke="#2dd4bf" stroke-width="2"/>
                 </g>
 
-                <!-- Desk + Ultrawide Monitor + PC Tower -->
                 <g transform="translate(155, 36)">
                     <rect x="42" y="10" width="320" height="148" rx="12" fill="#07131e" stroke="#38bdf8" stroke-width="2.2"/>
                     <rect x="54" y="22" width="296" height="118" rx="6" fill="url(#screenGlow)" stroke="#2dd4bf" stroke-opacity="0.4"/>
@@ -642,7 +597,6 @@
                     <rect x="184" y="158" width="36" height="22" fill="#0c2235" stroke="#38bdf8" stroke-opacity="0.6"/>
                     <rect x="150" y="178" width="104" height="7" rx="3.5" fill="#38bdf8" fill-opacity="0.65"/>
 
-                    <!-- PC Case with spinning fan -->
                     <rect x="386" y="34" width="96" height="156" rx="11" fill="url(#rackBody)" stroke="#2dd4bf" stroke-width="2.2"/>
                     <rect x="400" y="48" width="68" height="86" rx="6" fill="#081826" stroke="#38bdf8" stroke-opacity="0.45"/>
                     <circle cx="434" cy="91" r="24" stroke="#38bdf8" stroke-opacity="0.8" stroke-dasharray="7 5" stroke-width="2.4" class="fan-spin"/>
@@ -656,12 +610,10 @@
                     <rect x="472" y="217" width="14" height="41" rx="3" fill="#081623" stroke="#38bdf8" stroke-opacity="0.4"/>
                 </g>
 
-                <!-- Network cable + two-way packets -->
                 <path d="M 585 208 C 655 208, 675 186, 745 186" stroke="#2dd4bf" stroke-width="3" stroke-dasharray="5 3"/>
                 <circle r="5" fill="#38bdf8" class="packet-dot"/>
                 <circle r="4" fill="#c084fc" class="packet-dot-2"/>
 
-                <!-- Server Rack -->
                 <g transform="translate(748, 28)">
                     <rect x="0" y="0" width="215" height="230" rx="14" fill="url(#rackBody)" stroke="#38bdf8" stroke-width="2.2"/>
                     <text x="18" y="24" fill="#7dd3fc" font-family="Courier New, monospace" font-size="11" letter-spacing="2">RACK // 19"</text>
@@ -681,7 +633,6 @@
                     <line x1="76" y1="146" x2="182" y2="146" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2.5"/>
                 </g>
 
-                <!-- Radar / RF beacon with wave -->
                 <g transform="translate(1010, 128)">
                     <circle cx="26" cy="26" r="22" stroke="#2dd4bf" stroke-opacity="0.55" class="radar-ping"/>
                     <circle cx="26" cy="26" r="24" stroke="#2dd4bf" stroke-opacity="0.4" stroke-dasharray="4 4"/>
@@ -754,6 +705,12 @@
                 <h2>Changelog</h2>
                 <div class="scrollable-desc">
                     <div class="changelog-item">
+                        <div class="changelog-version">v4.8 — Locked Static Viewport</div>
+                        <ul class="changelog-list">
+                            <li>• Locked page scroll with 100dvh and touch-action: none while keeping modal scroll intact.</li>
+                        </ul>
+                    </div>
+                    <div class="changelog-item">
                         <div class="changelog-version">v4.7 — Compact Bottom Mobile Island</div>
                         <ul class="changelog-list">
                             <li>• Moved Dynamic Island to the bottom edge on phones with smaller icons and upward expansion.</li>
@@ -774,76 +731,6 @@
                             <li>• Smooth animated topographic wave lines on the background canvas.</li>
                         </ul>
                     </div>
-                    <div class="changelog-item">
-                        <div class="changelog-version">v4.4 — Bottom Rig &amp; Packet Flow</div>
-                        <ul class="changelog-list">
-                            <li>• Anchored desk, PC, server rack, flowers, and RF beacon directly to the bottom edge.</li>
-                            <li>• Added animated network packet flow between PC and rack.</li>
-                        </ul>
-                    </div>
-                    <div class="changelog-item">
-                        <div class="changelog-version">v4.3 — Dark Scrollbar &amp; Desk Scene</div>
-                        <ul class="changelog-list">
-                            <li>• Fixed white scrollbar with dark cyber theme.</li>
-                            <li>• Added center illustration with flowers, PC desk, monitor, and server rack.</li>
-                        </ul>
-                    </div>
-                    <div class="changelog-item">
-                        <div class="changelog-version">v4.2 — Full English &amp; Netlify Status</div>
-                        <ul class="changelog-list">
-                            <li>• Fixed duplicate greeting: "Welcome" + local IP / "Guest".</li>
-                            <li>• Translated entire site and modals to English.</li>
-                            <li>• Added Changelog and live Netlify Status inside Dynamic Island.</li>
-                        </ul>
-                    </div>
-                    <div class="changelog-item">
-                        <div class="changelog-version">v4.1 — Minimal Center</div>
-                        <ul class="changelog-list">
-                            <li>• Removed center cards; kept left Dynamic Island.</li>
-                            <li>• Added center Welcome text with local IP detection (fallback: welcome guest).</li>
-                        </ul>
-                    </div>
-                    <div class="changelog-item">
-                        <div class="changelog-version">v4.0 — Topo &amp; Dynamic Island</div>
-                        <ul class="changelog-list">
-                            <li>• Topographic background with grid and dots.</li>
-                            <li>• Left Dynamic Island with icons and top/bottom expand controls.</li>
-                            <li>• Added JFuture tile and menu entry.</li>
-                        </ul>
-                    </div>
-                    <div class="changelog-item">
-                        <div class="changelog-version">v3.2 — JFuture</div>
-                        <ul class="changelog-list">
-                            <li>• Added JFuture tile linking to jfuture.jppx.xyz.</li>
-                        </ul>
-                    </div>
-                    <div class="changelog-item">
-                        <div class="changelog-version">v3.1 — Polish &amp; UX</div>
-                        <ul class="changelog-list">
-                            <li>• Aligned Hollow Monarch tile to full width with purple accent.</li>
-                            <li>• Added ESC key support for closing modals and lightbox.</li>
-                            <li>• Turned shrekmode into an on/off toggle.</li>
-                            <li>• Added lazy loading to PCB gallery and rel="noopener noreferrer" to links.</li>
-                        </ul>
-                    </div>
-                    <div class="changelog-item">
-                        <div class="changelog-version">v3.0 — Ultra Cyber Glassmorphism</div>
-                        <ul class="changelog-list">
-                            <li>• Added dynamic glowing mesh gradient orbs in the background.</li>
-                            <li>• Improved canvas particle spread and dispersion.</li>
-                            <li>• New card edge finish (3D Gloss &amp; Shimmer).</li>
-                            <li>• Added Changelog button in top-right corner.</li>
-                            <li>• Added MADE BY AI label and Netlify badge.</li>
-                        </ul>
-                    </div>
-                    <div class="changelog-item">
-                        <div class="changelog-version">v2.0 — Redesign Glassmorphism</div>
-                        <ul class="changelog-list">
-                            <li>• Animated light particles in the background.</li>
-                            <li>• 3D Tilt effect for menu cards.</li>
-                            <li>• PCB project gallery with Lightbox preview.</li>
-                        </ul>
-                    </div>
                 </div>
                 <div class="modal-actions"><button class="close-btn" onclick="closeModal()">Close</button></div>
             </div>
@@ -856,7 +743,6 @@
     </div>
 
     <script>
-        /* ANIMATED TOPOGRAPHIC BACKGROUND */
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
         let phase = 0;
@@ -906,7 +792,6 @@
         }
         drawTopoBackground();
 
-        /* LOCAL IP DETECTION + CLICK TO COPY */
         function detectLocalIP() {
             const label = document.getElementById('local-ip-label');
             const RTCPeerConnection = window.RTCPeerConnection || window.mozRTCPeerConnection || window.webkitRTCPeerConnection;
@@ -962,6 +847,9 @@
             if (!e || e.target === lb || e.target.classList.contains('lightbox-close')) lb.classList.remove('active');
         }
         window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeLightbox(); closeModal(); } });
+        window.addEventListener('wheel', (e) => {
+            if (!e.target.closest('.scrollable-desc, .island-items')) e.preventDefault();
+        }, { passive: false });
     </script>
 </body>
 </html>
