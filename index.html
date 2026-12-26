@@ -71,7 +71,7 @@
                 0 20px 55px rgba(0, 0, 0, 0.78),
                 0 0 0 1px rgba(255, 255, 255, 0.06) inset,
                 0 0 32px rgba(45, 212, 191, 0.14);
-            transition: width 0.45s cubic-bezier(0.22, 1.25, 0.36, 1), border-radius 0.35s ease, box-shadow 0.35s ease;
+            transition: width 0.45s cubic-bezier(0.22, 1.25, 0.36, 1), height 0.4s cubic-bezier(0.22, 1.25, 0.36, 1), border-radius 0.35s ease, box-shadow 0.35s ease;
             overflow: hidden;
             animation: islandEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
@@ -388,9 +388,102 @@
         .lightbox-close { position: absolute; top: 24px; right: 34px; color: #fff; font-size: 36px; cursor: pointer; }
 
         @media (max-width: 680px) {
-            body { padding: 16px 12px 0 82px; }
-            .dynamic-island.expanded { width: calc(100vw - 32px); }
+            body { padding: 14px 10px 88px 10px; }
+            .page-shell { min-height: calc(100vh - 102px); }
             .welcome-title { letter-spacing: 6px; }
+
+            .dynamic-island {
+                left: 50%;
+                top: auto;
+                bottom: 12px;
+                transform: translateX(-50%);
+                width: min(92vw, 390px);
+                height: 52px;
+                max-height: 52px;
+                flex-direction: row;
+                align-items: center;
+                border-radius: 28px;
+                padding: 5px 8px;
+                gap: 4px;
+                animation: islandMobileEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            }
+
+            @keyframes islandMobileEnter {
+                from { opacity: 0; transform: translate(-50%, 24px) scale(0.94); }
+                to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+            }
+
+            .dynamic-island #island-toggle-bottom { display: none; }
+
+            .dynamic-island:not(.expanded) .island-expand-btn {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                padding: 0;
+                letter-spacing: 0;
+                font-size: 13px;
+            }
+
+            .dynamic-island:not(.expanded) .island-items {
+                flex-direction: row;
+                align-items: center;
+                overflow-x: auto;
+                overflow-y: hidden;
+                gap: 4px;
+                flex: 1;
+                padding: 0;
+            }
+
+            .dynamic-island:not(.expanded) .island-item {
+                width: 36px;
+                min-width: 36px;
+                min-height: 36px;
+                padding: 0;
+                border-radius: 50%;
+            }
+
+            .dynamic-island:not(.expanded) .island-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 14px;
+            }
+
+            .dynamic-island.expanded {
+                width: min(94vw, 360px);
+                height: auto;
+                max-height: 68vh;
+                flex-direction: column;
+                align-items: stretch;
+                border-radius: 24px;
+                padding: 10px;
+                gap: 6px;
+            }
+
+            .dynamic-island.expanded .island-expand-btn {
+                height: 32px;
+            }
+
+            .dynamic-island.expanded .island-items {
+                flex-direction: column;
+                overflow-y: auto;
+                overflow-x: hidden;
+                gap: 4px;
+            }
+
+            .dynamic-island.expanded .island-item {
+                min-height: 38px;
+                padding: 5px 8px;
+                border-radius: 14px;
+            }
+
+            .dynamic-island.expanded .island-icon {
+                width: 28px;
+                height: 28px;
+                font-size: 14px;
+            }
+
+            .dynamic-island.expanded .island-meta { display: flex; }
+            .dynamic-island.expanded .island-expand-label { display: inline; }
         }
     </style>
 </head>
@@ -660,6 +753,12 @@
             <div id="view-changelog" class="modal-view">
                 <h2>Changelog</h2>
                 <div class="scrollable-desc">
+                    <div class="changelog-item">
+                        <div class="changelog-version">v4.7 — Compact Bottom Mobile Island</div>
+                        <ul class="changelog-list">
+                            <li>• Moved Dynamic Island to the bottom edge on phones with smaller icons and upward expansion.</li>
+                        </ul>
+                    </div>
                     <div class="changelog-item">
                         <div class="changelog-version">v4.6 — Clean Center</div>
                         <ul class="changelog-list">
