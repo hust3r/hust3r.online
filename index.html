@@ -226,7 +226,7 @@
             padding: 24px 16px;
             text-align: center;
             cursor: pointer;
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
             text-decoration: none;
             display: flex;
             flex-direction: column;
@@ -240,19 +240,42 @@
             perspective: 1000px;
         }
 
-        /* Efekt podświetlenia po najechaniu */
+        .card-full {
+            grid-column: 1 / -1;
+            min-height: 112px;
+            flex-direction: row;
+            gap: 18px;
+            background: linear-gradient(135deg, rgba(19, 24, 43, 0.65), rgba(45, 25, 65, 0.35));
+            border-color: rgba(192, 132, 252, 0.22);
+        }
+
+        .card-full .card-icon {
+            margin-bottom: 0;
+        }
+
+        .card-full:hover {
+            border-color: rgba(192, 132, 252, 0.55);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6),
+                        0 0 28px rgba(192, 132, 252, 0.2),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
         .card::before {
             content: '';
             position: absolute;
             top: var(--mouse-y, 50%);
             left: var(--mouse-x, 50%);
             transform: translate(-50%, -50%);
-            width: 200px;
-            height: 200px;
+            width: 220px;
+            height: 220px;
             background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 70%);
             opacity: 0;
             transition: opacity 0.3s ease;
             pointer-events: none;
+        }
+
+        .card-full::before {
+            background: radial-gradient(circle, rgba(192, 132, 252, 0.22) 0%, transparent 70%);
         }
 
         .card:hover::before {
@@ -288,6 +311,14 @@
             border-radius: 8px;
         }
 
+        .card-full .card-icon img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid rgba(192, 132, 252, 0.45);
+        }
+
         .card-title {
             color: var(--text-main);
             font-size: 12px;
@@ -297,9 +328,18 @@
             transition: color 0.3s ease, transform 0.3s ease;
         }
 
+        .card-full .card-title {
+            font-size: 13px;
+            letter-spacing: 2.5px;
+        }
+
         .card:hover .card-title {
             color: var(--accent-cyan);
             transform: translateZ(12px);
+        }
+
+        .card-full:hover .card-title {
+            color: var(--accent-purple);
         }
 
         /* --- OKNA MODALNE --- */
@@ -378,7 +418,7 @@
             margin-bottom: 12px;
             line-height: 1.6;
         }
-        
+
         .quote-author {
             text-align: right;
             color: var(--accent-cyan);
@@ -521,7 +561,7 @@
             font-size: 12px;
             line-height: 1.6;
             margin-bottom: 16px;
-            max-height: 45vh; 
+            max-height: 45vh;
         }
 
         .scrollable-desc p {
@@ -565,11 +605,11 @@
             width: 4px;
         }
         .scrollable-desc::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.02); 
+            background: rgba(255, 255, 255, 0.02);
             border-radius: 10px;
         }
         .scrollable-desc::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.15); 
+            background: rgba(255, 255, 255, 0.15);
             border-radius: 10px;
         }
 
@@ -579,7 +619,7 @@
             gap: 10px;
             margin-top: 12px;
         }
-        
+
         .gallery img {
             width: 100%;
             aspect-ratio: 1;
@@ -744,6 +784,11 @@
             .cards-grid {
                 grid-template-columns: 1fr;
             }
+            .card-full {
+                flex-direction: column;
+                gap: 10px;
+                min-height: 125px;
+            }
             h1 {
                 font-size: 32px;
                 letter-spacing: 8px;
@@ -752,7 +797,7 @@
                 padding: 14px;
             }
             .card {
-                min-height: 125px;
+                min-height: 120px;
             }
             .top-right-changelog {
                 top: 14px;
@@ -764,18 +809,15 @@
     </style>
 </head>
 <body>
-    <!-- Tło ze świetlnymi kulami (Glow Orbs) i cząsteczkami -->
     <div class="glow-orb orb-1"></div>
     <div class="glow-orb orb-2"></div>
     <canvas id="bg-canvas"></canvas>
 
-    <!-- Button Changelog w prawym górnym rogu -->
     <button class="top-right-changelog" onclick="openModal('view-changelog')">
         <span>📜</span> Changelog
     </button>
 
     <div class="container">
-        <!-- Nagłówek -->
         <div class="header">
             <div class="logo-wrapper">
                 <div class="logo" id="main-logo">✦</div>
@@ -788,10 +830,9 @@
             </div>
         </div>
 
-        <!-- Siatka Kafelków -->
         <div class="cards-container">
             <div class="cards-grid">
-                <a href="https://discord.gg/Djc3atBu" target="_blank" class="card">
+                <a href="https://discord.gg/Djc3atBu" target="_blank" rel="noopener noreferrer" class="card">
                     <div class="card-icon">💬</div>
                     <div class="card-title">Contact</div>
                 </a>
@@ -801,12 +842,12 @@
                     <div class="card-title">Projects</div>
                 </button>
 
-                <a href="https://linktr.ee/hust3r" target="_blank" class="card">
+                <a href="https://linktr.ee/hust3r" target="_blank" rel="noopener noreferrer" class="card">
                     <div class="card-icon">🔗</div>
                     <div class="card-title">Linktree</div>
                 </a>
 
-                <a href="https://github.com/hust3r" target="_blank" class="card">
+                <a href="https://github.com/hust3r" target="_blank" rel="noopener noreferrer" class="card">
                     <div class="card-icon">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="GitHub" style="filter: brightness(0) invert(1);">
                     </div>
@@ -820,41 +861,36 @@
                     <div class="card-title">Steam</div>
                 </button>
 
-                <a href="https://www.reddit.com/u/Organic_Ad3169/s/QeS5T2MWJ9" target="_blank" class="card">
+                <a href="https://www.reddit.com/u/Organic_Ad3169/s/QeS5T2MWJ9" target="_blank" rel="noopener noreferrer" class="card">
                     <div class="card-icon">
                         <img src="https://static.vecteezy.com/system/resources/previews/018/930/474/large_2x/reddit-logo-reddit-icon-transparent-free-png.png" alt="Reddit">
                     </div>
                     <div class="card-title">Reddit</div>
                 </a>
 
-                <a href="https://discord.gg/z8pwBvhNy7" target="_blank" rel="noopener noreferrer" class="card">
+                <a href="https://discord.gg/z8pwBvhNy7" target="_blank" rel="noopener noreferrer" class="card card-full">
                     <div class="card-icon">
-                        <img src="https://cdn.discordapp.com/splashes/1581929725016805398/9e15ead34fdf18f4fa488ae4526658e3.jpg?size=512" alt="Hollow Monarch" style="border-radius:50%;object-fit:cover">
+                        <img src="https://cdn.discordapp.com/splashes/1581929725016805398/9e15ead34fdf18f4fa488ae4526658e3.jpg?size=512" alt="Hollow Monarch">
                     </div>
                     <div class="card-title">Hollow Monarch Discord</div>
                 </a>
             </div>
         </div>
 
-        <!-- Stopka -->
         <div class="footer-text">
             <div>
-                huster &copy; 2026 all rights reserved &bull; <span class="shrek-trigger" onclick="activateShrekMode()">shrekmode</span>
+                huster &copy; 2026 all rights reserved &bull; <span class="shrek-trigger" id="shrek-btn" onclick="toggleShrekMode()">shrekmode</span>
             </div>
-            
+
             <div class="ai-tag">MADE BY AI</div>
-            
-            <!-- Netlify Status Badge -->
-            <a href="https://app.netlify.com/projects/gentle-croissant-939230/deploys" target="_blank" class="netlify-badge">
+
+            <a href="https://app.netlify.com/projects/gentle-croissant-939230/deploys" target="_blank" rel="noopener noreferrer" class="netlify-badge">
                 <img src="https://api.netlify.com/api/v1/badges/fb5e3abf-49d2-4ac3-b830-f640a5336c32/deploy-status" alt="Netlify Status">
             </a>
         </div>
 
-        <!-- Modale -->
         <div id="modal" class="modal">
             <div class="modal-content">
-                
-                <!-- Widok 1: Cytat -->
                 <div id="view-quote" class="modal-view active-view">
                     <h2>Projekty</h2>
                     <blockquote class="quote">
@@ -867,7 +903,6 @@
                     </div>
                 </div>
 
-                <!-- Widok 2: Biblioteka -->
                 <div id="view-library" class="modal-view">
                     <h2>Biblioteka Projektów</h2>
                     <div class="project-list">
@@ -879,35 +914,29 @@
                     </div>
                 </div>
 
-                <!-- Widok 3: Projekt PCB -->
                 <div id="view-pcb" class="modal-view">
                     <h2>Projekt PCB</h2>
-                    
                     <div class="scrollable-desc">
                         <p>Widok na serię wyprodukowanych płytek PCB o nazwie "Delta Shield by Huster 2026©". Jest to adapter zaprojektowany w celu rozszerzenia możliwości sterownika M5StickC-S3 o dodatkowe moduły radiowe. Płytka posiada precyzyjnie opisane złącza goldpin (J10, J11, J12) oraz dedykowane miejsca montażowe dla modułów NRF24 i CC1101, co zostało wyraźnie zaznaczone na soldermasce. Widoczna partia płytek jest gotowa do lutowania i montażu w kolejnych krokach.</p>
-                        
                         <div class="gallery">
-                            <img src="https://files.catbox.moe/2qy0em.jpeg" alt="PCB Image 1" onclick="openLightbox(this.src)">
-                            <img src="https://files.catbox.moe/br7pfu.jpeg" alt="PCB Image 2" onclick="openLightbox(this.src)">
-                            <img src="https://files.catbox.moe/at24ik.jpeg" alt="PCB Image 3" onclick="openLightbox(this.src)">
-                            <img src="https://files.catbox.moe/cjtqcj.jpeg" alt="PCB Image 4" onclick="openLightbox(this.src)">
-                            <img src="https://files.catbox.moe/uj74ca.jpeg" alt="PCB Image 5" onclick="openLightbox(this.src)">
-                            <img src="https://files.catbox.moe/8yqk7x.jpeg" alt="PCB Image 6" onclick="openLightbox(this.src)">
-                            <img src="https://files.catbox.moe/uvxmxc.jpeg" alt="PCB Image 7" onclick="openLightbox(this.src)">
-                            <img src="https://files.catbox.moe/lmc1g8.jpeg" alt="PCB Image 8" onclick="openLightbox(this.src)">
+                            <img src="https://files.catbox.moe/2qy0em.jpeg" alt="PCB Image 1" loading="lazy" onclick="openLightbox(this.src)">
+                            <img src="https://files.catbox.moe/br7pfu.jpeg" alt="PCB Image 2" loading="lazy" onclick="openLightbox(this.src)">
+                            <img src="https://files.catbox.moe/at24ik.jpeg" alt="PCB Image 3" loading="lazy" onclick="openLightbox(this.src)">
+                            <img src="https://files.catbox.moe/cjtqcj.jpeg" alt="PCB Image 4" loading="lazy" onclick="openLightbox(this.src)">
+                            <img src="https://files.catbox.moe/uj74ca.jpeg" alt="PCB Image 5" loading="lazy" onclick="openLightbox(this.src)">
+                            <img src="https://files.catbox.moe/8yqk7x.jpeg" alt="PCB Image 6" loading="lazy" onclick="openLightbox(this.src)">
+                            <img src="https://files.catbox.moe/uvxmxc.jpeg" alt="PCB Image 7" loading="lazy" onclick="openLightbox(this.src)">
+                            <img src="https://files.catbox.moe/lmc1g8.jpeg" alt="PCB Image 8" loading="lazy" onclick="openLightbox(this.src)">
                         </div>
                     </div>
-
                     <div class="modal-actions">
                         <button class="close-btn" onclick="switchView('view-library')">&larr; Wróć</button>
                         <button class="close-btn" onclick="closeModal()">Zamknij</button>
                     </div>
                 </div>
 
-                <!-- Widok 4: Podgląd Profilu Steam -->
                 <div id="view-steam" class="modal-view">
                     <h2>Profil Steam</h2>
-                    
                     <div class="steam-profile-card">
                         <div class="steam-header">
                             <img src="https://avatars.steamstatic.com/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_full.jpg" alt="Steam Avatar" class="steam-avatar">
@@ -922,21 +951,26 @@
                             <span>⭐ Społeczność graczy</span>
                         </div>
                     </div>
-
-                    <a href="https://steamcommunity.com/profiles/76561199473821832/" target="_blank" class="steam-link-btn">
+                    <a href="https://steamcommunity.com/profiles/76561199473821832/" target="_blank" rel="noopener noreferrer" class="steam-link-btn">
                         Otwórz pełny profil w Steam &rarr;
                     </a>
-
                     <div class="modal-actions">
                         <button class="close-btn" onclick="closeModal()">Zamknij</button>
                     </div>
                 </div>
 
-                <!-- Widok 5: Changelog -->
                 <div id="view-changelog" class="modal-view">
                     <h2>Changelog</h2>
-                    
                     <div class="scrollable-desc">
+                        <div class="changelog-item">
+                            <div class="changelog-version">v3.1 — Polish & UX</div>
+                            <ul class="changelog-list">
+                                <li>Wyrównano kafelek Hollow Monarch na pełną szerokość z akcentem fioletu.</li>
+                                <li>Dodano zamykanie modali i lightboxa klawiszem ESC.</li>
+                                <li>Shrekmode działa teraz jako przełącznik (on/off).</li>
+                                <li>Lazy loading w galerii PCB oraz rel="noopener noreferrer" w linkach.</li>
+                            </ul>
+                        </div>
                         <div class="changelog-item">
                             <div class="changelog-version">v3.0 — Ultra Cyber Glassmorphism</div>
                             <ul class="changelog-list">
@@ -947,7 +981,6 @@
                                 <li>Napis MADE BY AI oraz odznaka Netlify.</li>
                             </ul>
                         </div>
-
                         <div class="changelog-item">
                             <div class="changelog-version">v2.0 — Redesign Glassmorphism</div>
                             <ul class="changelog-list">
@@ -957,16 +990,13 @@
                             </ul>
                         </div>
                     </div>
-
                     <div class="modal-actions">
                         <button class="close-btn" onclick="closeModal()">Zamknij</button>
                     </div>
                 </div>
-
             </div>
         </div>
 
-        <!-- Lightbox -->
         <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
             <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
             <img id="lightbox-img" class="lightbox-img" src="" alt="Powiększone zdjęcie">
@@ -974,7 +1004,6 @@
     </div>
 
     <script>
-        // Animowanie cząsteczek świetlnych na canvas
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
@@ -995,15 +1024,12 @@
                 this.radius = Math.random() * 1.5 + 0.5;
                 this.alpha = Math.random() * 0.4 + 0.15;
             }
-
             update() {
                 this.x += this.vx;
                 this.y += this.vy;
-
                 if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
                 if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
             }
-
             draw() {
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
@@ -1012,22 +1038,20 @@
             }
         }
 
-        for (let i = 0; i < 40; i++) {
+        const particleCount = window.innerWidth < 600 ? 22 : 42;
+        for (let i = 0; i < particleCount; i++) {
             particles.push(new Particle());
         }
 
         function animateCanvas() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            
             for (let i = 0; i < particles.length; i++) {
                 particles[i].update();
                 particles[i].draw();
-
                 for (let j = i + 1; j < particles.length; j++) {
                     const dx = particles[i].x - particles[j].x;
                     const dy = particles[i].y - particles[j].y;
                     const dist = Math.sqrt(dx * dx + dy * dy);
-
                     if (dist < 110) {
                         ctx.beginPath();
                         ctx.moveTo(particles[i].x, particles[i].y);
@@ -1042,32 +1066,25 @@
         }
         animateCanvas();
 
-        // 3D Tilt Efekt
         const cards = document.querySelectorAll('.card');
-
         cards.forEach(card => {
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left;
                 const y = e.clientY - rect.top;
-
                 card.style.setProperty('--mouse-x', `${x}px`);
                 card.style.setProperty('--mouse-y', `${y}px`);
-
                 const centerX = rect.width / 2;
                 const centerY = rect.height / 2;
-                const rotateX = ((y - centerY) / centerY) * -10;
-                const rotateY = ((x - centerX) / centerX) * 10;
-
+                const rotateX = ((y - centerY) / centerY) * -8;
+                const rotateY = ((x - centerX) / centerX) * 8;
                 card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
             });
-
             card.addEventListener('mouseleave', () => {
                 card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
             });
         });
 
-        // Obsługa Okien Modalnych
         function openModal(viewId = 'view-quote') {
             document.getElementById('modal').classList.add('active');
             switchView(viewId);
@@ -1078,13 +1095,11 @@
         }
 
         function switchView(viewId) {
-            const views = document.querySelectorAll('.modal-view');
-            views.forEach(view => view.classList.remove('active-view'));
+            document.querySelectorAll('.modal-view').forEach(view => view.classList.remove('active-view'));
             const target = document.getElementById(viewId);
             if (target) target.classList.add('active-view');
         }
 
-        // Obsługa Lightbox
         function openLightbox(imageSrc) {
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
@@ -1095,48 +1110,64 @@
         function closeLightbox(event) {
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
-            if (event.target === lightbox || event.target.classList.contains('lightbox-close')) {
+            if (!event || event.target === lightbox || event.target.classList.contains('lightbox-close')) {
                 lightbox.classList.remove('active');
-                setTimeout(() => { lightboxImg.src = ''; }, 250); 
+                setTimeout(() => { lightboxImg.src = ''; }, 250);
             }
         }
 
-        window.onclick = function(event) {
-            const modal = document.getElementById('modal');
-            if (event.target == modal) {
-                closeModal();
-            }
-        }
+        window.addEventListener('click', (event) => {
+            if (event.target === document.getElementById('modal')) closeModal();
+        });
 
-        // Sekretny Shrekmode
-        function activateShrekMode() {
+        window.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                if (document.getElementById('lightbox').classList.contains('active')) {
+                    closeLightbox();
+                } else {
+                    closeModal();
+                }
+            }
+        });
+
+        let shrekActive = false;
+        let savedState = null;
+
+        function toggleShrekMode() {
+            if (shrekActive && savedState) {
+                document.body.style.background = '';
+                document.body.style.backgroundSize = '';
+                document.getElementById('main-title').innerText = savedState.title;
+                document.getElementById('main-subtitle').innerText = savedState.subtitle;
+                document.getElementById('main-logo').innerHTML = savedState.logo;
+                document.querySelector('.cards-grid').innerHTML = savedState.grid;
+                document.getElementById('shrek-btn').innerText = 'shrekmode';
+                shrekActive = false;
+                return;
+            }
+
+            savedState = {
+                title: document.getElementById('main-title').innerText,
+                subtitle: document.getElementById('main-subtitle').innerText,
+                logo: document.getElementById('main-logo').innerHTML,
+                grid: document.querySelector('.cards-grid').innerHTML
+            };
+
             const shrekImageUrl = 'https://files.catbox.moe/tsr78c.jpeg';
-
             document.body.style.background = `url('${shrekImageUrl}') no-repeat center center fixed`;
             document.body.style.backgroundSize = 'cover';
-
             document.getElementById('main-title').innerText = 'SHREK';
             document.getElementById('main-subtitle').innerText = 'GET OUT OF MY SWAMP!';
             document.getElementById('main-logo').innerHTML = `<img src="${shrekImageUrl}" style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover;">`;
 
-            const images = document.querySelectorAll('img:not(#lightbox-img):not(.netlify-badge img):not(.steam-avatar)');
-            images.forEach(img => {
-                img.src = shrekImageUrl;
-                img.style.filter = 'none'; 
-                if(!img.closest('.gallery')) {
-                    img.classList.add('shrek-img-style');
-                }
-            });
-
-            const icons = document.querySelectorAll('.card-icon');
-            icons.forEach(icon => {
+            document.querySelectorAll('.card-icon').forEach(icon => {
                 icon.innerHTML = `<img src="${shrekImageUrl}" class="shrek-img-style">`;
             });
-
-            const titles = document.querySelectorAll('.card-title');
-            titles.forEach(title => {
+            document.querySelectorAll('.card-title').forEach(title => {
                 title.innerText = 'Shrek';
             });
+            document.getElementById('shrek-btn').innerText = 'wyłącz shrekmode';
+            shrekActive = true;
         }
     </script>
 </body>
