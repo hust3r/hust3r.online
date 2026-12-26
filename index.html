@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HUSTER — Cyber Portfolio</title>
+    <title>HUSTER — Welcome</title>
     <style>
         :root {
-            --bg-dark: #05070d;
-            --card-bg: rgba(13, 19, 33, 0.55);
-            --card-border: rgba(255, 255, 255, 0.08);
+            --bg-dark: #050b10;
+            --island-bg: rgba(7, 13, 20, 0.86);
             --accent-cyan: #38bdf8;
+            --accent-teal: #2dd4bf;
             --accent-purple: #c084fc;
-            --accent-pink: #f472b6;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+            --text-main: #f1f5f9;
+            --text-muted: #7dd3fc;
         }
 
         * {
@@ -21,1167 +20,849 @@
             padding: 0;
             box-sizing: border-box;
             user-select: none;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(56, 189, 248, 0.35) rgba(5, 11, 16, 0.9);
         }
+
+        *::-webkit-scrollbar { width: 6px; height: 6px; }
+        *::-webkit-scrollbar-track { background: rgba(5, 11, 16, 0.9); border-radius: 999px; }
+        *::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 999px; }
+        *::-webkit-scrollbar-thumb:hover { background: rgba(45, 212, 191, 0.65); }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
             background-color: var(--bg-dark);
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 24px;
+            padding: 24px 24px 0 96px;
             color: var(--text-main);
             overflow-x: hidden;
             position: relative;
         }
 
-        /* --- TŁO CYBER MESH & CANVAS --- */
-        .glow-orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(100px);
-            opacity: 0.35;
-            pointer-events: none;
-            z-index: 0;
-            animation: orbFloat 12s ease-in-out infinite alternate;
-        }
-
-        .orb-1 {
-            top: -10%;
-            left: -10%;
-            width: 450px;
-            height: 450px;
-            background: radial-gradient(circle, var(--accent-cyan), transparent 70%);
-        }
-
-        .orb-2 {
-            bottom: -15%;
-            right: -10%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, var(--accent-purple), transparent 70%);
-            animation-delay: -6s;
-        }
-
-        @keyframes orbFloat {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(60px, 40px) scale(1.15); }
-        }
-
         #bg-canvas {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             z-index: 0;
             pointer-events: none;
         }
 
-        /* CHANGELOG - PRAWY GÓRNY RÓG */
-        .top-right-changelog {
+        /* --- DYNAMIC ISLAND --- */
+        .dynamic-island {
             position: fixed;
-            top: 24px;
-            right: 24px;
-            z-index: 10;
-            background: rgba(18, 25, 41, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: var(--text-muted);
-            padding: 9px 18px;
-            border-radius: 30px;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 60px;
+            max-height: calc(100vh - 36px);
+            background: var(--island-bg);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 34px;
+            padding: 10px 7px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            box-shadow:
+                0 20px 55px rgba(0, 0, 0, 0.78),
+                0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+                0 0 32px rgba(45, 212, 191, 0.14);
+            transition: width 0.45s cubic-bezier(0.22, 1.25, 0.36, 1), border-radius 0.35s ease, box-shadow 0.35s ease;
+            overflow: hidden;
+            animation: islandEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes islandEnter {
+            from { opacity: 0; transform: translate(-24px, -50%) scale(0.92); }
+            to { opacity: 1; transform: translate(0, -50%) scale(1); }
+        }
+
+        .dynamic-island::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(180deg, rgba(45, 212, 191, 0.45), rgba(56, 189, 248, 0.08), rgba(192, 132, 252, 0.4));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .dynamic-island.expanded {
+            width: 292px;
+            align-items: stretch;
+            border-radius: 26px;
+            padding: 12px;
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.88),
+                0 0 42px rgba(56, 189, 248, 0.22);
+        }
+
+        .island-expand-btn {
+            width: 100%;
+            height: 36px;
+            border-radius: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(45, 212, 191, 0.08));
+            color: var(--accent-teal);
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 1.5px;
             text-transform: uppercase;
             cursor: pointer;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
             display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .top-right-changelog:hover {
-            border-color: var(--accent-cyan);
-            color: #fff;
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
-        }
-
-        .container {
-            width: 100%;
-            max-width: 520px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* --- STYLOWY NAGŁÓWEK --- */
-        .header {
-            text-align: center;
-            margin-bottom: 36px;
-            position: relative;
-        }
-
-        .logo-wrapper {
-            display: inline-block;
-            margin-bottom: 12px;
-            position: relative;
-        }
-
-        .logo {
-            font-size: 48px;
-            display: inline-block;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
-            background-size: 200% 200%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.5));
-            animation: gradientShift 6s ease infinite alternate;
-        }
-
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; transform: scale(1); }
-            100% { background-position: 100% 50%; transform: scale(1.04); }
-        }
-
-        .title-box {
-            display: inline-block;
-            padding: 8px 28px;
-            background: rgba(15, 23, 42, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.15);
-            margin-bottom: 14px;
-        }
-
-        h1 {
-            font-size: 38px;
-            color: var(--text-main);
-            font-weight: 300;
-            letter-spacing: 12px;
-            font-family: 'Courier New', monospace;
-            text-transform: lowercase;
-            text-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
-        }
-
-        .subtitle-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 16px;
-            background: rgba(56, 189, 248, 0.06);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            border-radius: 30px;
-            color: var(--accent-cyan);
-            font-size: 10px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            font-weight: 700;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-        }
-
-        .subtitle-badge::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            background-color: var(--accent-cyan);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--accent-cyan);
-            animation: pulseDot 2s infinite;
-        }
-
-        @keyframes pulseDot {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.3; transform: scale(0.7); }
-        }
-
-        /* --- KARTY (KAFELKI) --- */
-        .cards-container {
-            background: rgba(11, 16, 27, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 28px;
-            padding: 20px;
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.7),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
-        }
-
-        .cards-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            padding: 24px 16px;
-            text-align: center;
-            cursor: pointer;
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
-            text-decoration: none;
-            display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 140px;
-            color: inherit;
+            gap: 8px;
+            flex-shrink: 0;
+            transition: all 0.25s ease;
+        }
+
+        .island-expand-btn:hover {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(45, 212, 191, 0.18));
+            color: #fff;
+            border-color: var(--accent-teal);
+            box-shadow: 0 0 18px rgba(45, 212, 191, 0.28);
+            transform: scale(1.02);
+        }
+
+        .island-items {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            overflow-y: auto;
+            scrollbar-width: none;
+            padding: 2px 0;
+        }
+        .island-items::-webkit-scrollbar { display: none; }
+
+        .island-item {
             position: relative;
             overflow: hidden;
-            transform-style: preserve-3d;
-            perspective: 1000px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            min-height: 42px;
+            padding: 6px;
+            border-radius: 18px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-main);
+            text-decoration: none;
+            cursor: pointer;
+            text-align: left;
+            flex-shrink: 0;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .card-full {
-            grid-column: 1 / -1;
-            min-height: 112px;
-            flex-direction: row;
-            gap: 18px;
-            background: linear-gradient(135deg, rgba(19, 24, 43, 0.65), rgba(45, 25, 65, 0.35));
-            border-color: rgba(192, 132, 252, 0.22);
-        }
-
-        .card-full .card-icon {
-            margin-bottom: 0;
-        }
-
-        .card-full:hover {
-            border-color: rgba(192, 132, 252, 0.55);
-            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6),
-                        0 0 28px rgba(192, 132, 252, 0.2),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
-        }
-
-        .card::before {
+        .island-item::after {
             content: '';
             position: absolute;
-            top: var(--mouse-y, 50%);
-            left: var(--mouse-x, 50%);
-            transform: translate(-50%, -50%);
-            width: 220px;
-            height: 220px;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.2), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.55s ease;
             pointer-events: none;
         }
 
-        .card-full::before {
-            background: radial-gradient(circle, rgba(192, 132, 252, 0.22) 0%, transparent 70%);
+        .island-item:hover::after {
+            left: 140%;
         }
 
-        .card:hover::before {
-            opacity: 1;
+        .dynamic-island:not(.expanded) .island-item { justify-content: center; padding: 0; }
+        .island-item:hover {
+            background: rgba(56, 189, 248, 0.14);
+            border-color: rgba(45, 212, 191, 0.4);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 14px rgba(56, 189, 248, 0.18);
+            transform: translateX(4px) scale(1.02);
         }
 
-        .card:hover {
-            border-color: rgba(56, 189, 248, 0.4);
-            background: rgba(20, 28, 46, 0.7);
-            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6),
-                        0 0 25px rgba(56, 189, 248, 0.15),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        .island-item:active {
+            transform: translateX(2px) scale(0.97);
         }
 
-        .card-icon {
-            font-size: 34px;
-            margin-bottom: 12px;
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+        .island-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.06);
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+            overflow: hidden;
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease;
         }
 
-        .card:hover .card-icon {
-            transform: translateZ(25px) scale(1.12);
+        .island-item:hover .island-icon {
+            transform: scale(1.12) rotate(-4deg);
+            border-color: rgba(45, 212, 191, 0.5);
         }
 
-        .card-icon img {
-            width: 36px;
-            height: 36px;
-            object-fit: contain;
-            border-radius: 8px;
-        }
+        .island-icon img { width: 22px; height: 22px; object-fit: contain; border-radius: 6px; }
 
-        .card-full .card-icon img {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 1px solid rgba(192, 132, 252, 0.45);
-        }
+        .island-meta { display: none; flex-direction: column; min-width: 0; line-height: 1.25; gap: 2px; }
+        .dynamic-island.expanded .island-meta { display: flex; }
+        .island-title { font-size: 12px; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .island-desc { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .netlify-badge-inline { height: 16px; width: auto; border-radius: 3px; margin-top: 2px; }
+        .island-expand-label { display: none; }
+        .dynamic-island.expanded .island-expand-label { display: inline; }
 
-        .card-title {
-            color: var(--text-main);
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            transition: color 0.3s ease, transform 0.3s ease;
-        }
-
-        .card-full .card-title {
-            font-size: 13px;
-            letter-spacing: 2.5px;
-        }
-
-        .card:hover .card-title {
-            color: var(--accent-cyan);
-            transform: translateZ(12px);
-        }
-
-        .card-full:hover .card-title {
-            color: var(--accent-purple);
-        }
-
-        /* --- OKNA MODALNE --- */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 100;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(3, 5, 10, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-
-        .modal.active {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @keyframes modalFadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .modal-content {
-            background: rgba(13, 19, 32, 0.95);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 24px;
-            padding: 32px 24px;
-            text-align: center;
-            max-width: 460px;
-            width: 90%;
-            max-height: 85vh;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9),
-                        0 0 50px rgba(56, 189, 248, 0.12);
+        /* --- LAYOUT: WELCOME NA ŚRODKU, SCENA NA SAMYM DOLE --- */
+        .page-shell {
             position: relative;
-        }
-
-        .modal-view {
-            display: none;
-            flex-direction: column;
-        }
-
-        .modal-view.active-view {
-            display: flex;
-            animation: viewSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @keyframes viewSlide {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .modal-content h2 {
-            font-size: 20px;
-            color: var(--text-main);
-            margin-bottom: 20px;
-            letter-spacing: 2px;
-            font-weight: 600;
-            text-transform: uppercase;
-            background: linear-gradient(135deg, #fff, var(--text-muted));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .quote {
-            font-size: 15px;
-            font-style: italic;
-            color: #cbd5e1;
-            margin-bottom: 12px;
-            line-height: 1.6;
-        }
-
-        .quote-author {
-            text-align: right;
-            color: var(--accent-cyan);
-            font-weight: 600;
-            margin-bottom: 24px;
-            font-size: 12px;
-            letter-spacing: 1px;
-        }
-
-        .project-list {
+            z-index: 1;
+            min-height: calc(100vh - 24px);
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .project-btn {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--card-border);
-            color: var(--text-main);
-            padding: 14px 18px;
-            border-radius: 14px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            font-size: 13px;
-            font-weight: 500;
-            text-align: left;
-            display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .project-btn:hover {
-            background: rgba(56, 189, 248, 0.1);
-            border-color: var(--accent-cyan);
-            color: #fff;
-            transform: translateX(4px);
-        }
-
-        .project-btn::after {
-            content: '→';
-            font-size: 15px;
-            color: var(--text-muted);
-            transition: transform 0.25s ease, color 0.25s ease;
-        }
-
-        .project-btn:hover::after {
-            color: var(--accent-cyan);
-            transform: translateX(4px);
-        }
-
-        /* STEAM PROFILE */
-        .steam-profile-card {
-            background: rgba(18, 26, 43, 0.8);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            border-radius: 16px;
-            padding: 18px;
-            text-align: left;
-            margin-bottom: 16px;
-        }
-
-        .steam-header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 14px;
-        }
-
-        .steam-avatar {
-            width: 58px;
-            height: 58px;
-            border-radius: 12px;
-            border: 2px solid var(--accent-cyan);
-            object-fit: cover;
-            background: #111;
-        }
-
-        .steam-info h3 {
-            font-size: 15px;
-            color: #f8fafc;
-            margin-bottom: 4px;
-        }
-
-        .steam-status {
-            font-size: 11px;
-            color: #22c55e;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .steam-status::before {
-            content: '';
-            width: 7px;
-            height: 7px;
-            background-color: #22c55e;
-            border-radius: 50%;
-            display: inline-block;
-            box-shadow: 0 0 8px #22c55e;
-        }
-
-        .steam-details {
-            font-size: 11px;
-            color: var(--text-muted);
+        .center-stage {
+            flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 6px;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-            padding-top: 10px;
-        }
-
-        .steam-link-btn {
-            display: block;
-            background: linear-gradient(135deg, #1b2838, #2a475e);
-            border: 1px solid #66c0f4;
-            color: #ffffff;
-            text-align: center;
-            padding: 12px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: 600;
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 15px rgba(102, 192, 244, 0.2);
-            margin-bottom: 10px;
-        }
-
-        .steam-link-btn:hover {
-            background: linear-gradient(135deg, #2a475e, #1b2838);
-            border-color: #ffffff;
-            box-shadow: 0 6px 20px rgba(102, 192, 244, 0.4);
-            transform: translateY(-2px);
-        }
-
-        .scrollable-desc {
-            overflow-y: auto;
-            text-align: left;
-            padding-right: 10px;
-            color: var(--text-muted);
-            font-size: 12px;
-            line-height: 1.6;
-            margin-bottom: 16px;
-            max-height: 45vh;
-        }
-
-        .scrollable-desc p {
-            margin-bottom: 14px;
-            text-align: justify;
-        }
-
-        .changelog-item {
-            border-left: 2px solid var(--accent-cyan);
-            padding-left: 12px;
-            margin-bottom: 16px;
-        }
-
-        .changelog-version {
-            color: var(--accent-cyan);
-            font-weight: 600;
-            font-size: 12px;
-            margin-bottom: 4px;
-        }
-
-        .changelog-list {
-            list-style-type: none;
-            padding-left: 0;
-            font-size: 11px;
-        }
-
-        .changelog-list li {
-            position: relative;
-            padding-left: 12px;
-            margin-bottom: 4px;
-        }
-
-        .changelog-list li::before {
-            content: '•';
-            position: absolute;
-            left: 0;
-            color: var(--accent-cyan);
-        }
-
-        .scrollable-desc::-webkit-scrollbar {
-            width: 4px;
-        }
-        .scrollable-desc::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 10px;
-        }
-        .scrollable-desc::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 10px;
-        }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-top: 12px;
-        }
-
-        .gallery img {
-            width: 100%;
-            aspect-ratio: 1;
-            object-fit: cover;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-            border: 1px solid var(--card-border);
-        }
-
-        .gallery img:hover {
-            transform: scale(1.04);
-            border-color: var(--accent-cyan);
-        }
-
-        .modal-actions {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-top: auto;
-        }
-
-        .close-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--card-border);
-            color: var(--text-muted);
-            padding: 9px 20px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: 500;
-            transition: all 0.2s ease;
-        }
-
-        .close-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: #fff;
-        }
-
-        .next-btn {
-            background: linear-gradient(135deg, #0284c7, #0369a1);
-            border: none;
-            color: #ffffff;
-            padding: 9px 22px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: 600;
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
-        }
-
-        .next-btn:hover {
-            background: linear-gradient(135deg, #0ea5e9, #0284c7);
-            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
-        }
-
-        /* LIGHTBOX */
-        .lightbox {
-            display: none;
-            position: fixed;
-            z-index: 999;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(2, 4, 8, 0.95);
             justify-content: center;
             align-items: center;
-            backdrop-filter: blur(15px);
+            text-align: center;
+            padding: 32px 16px;
+            animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        .lightbox.active {
-            display: flex;
-            animation: modalFadeIn 0.25s ease forwards;
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .lightbox-img {
-            max-width: 90%;
-            max-height: 85vh;
-            border-radius: 12px;
-            box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 25px;
-            right: 35px;
-            color: var(--text-muted);
-            font-size: 36px;
+        .welcome-title {
+            font-size: clamp(46px, 9vw, 88px);
             font-weight: 300;
-            cursor: pointer;
-            transition: color 0.2s;
+            letter-spacing: 12px;
+            background: linear-gradient(120deg, #f8fafc 20%, #7dd3fc 55%, #2dd4bf 85%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleShimmer 6s linear infinite;
+            text-shadow: 0 0 36px rgba(56, 189, 248, 0.16);
         }
 
-        .lightbox-close:hover {
+        @keyframes titleShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .welcome-sub {
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: clamp(14px, 2.5vw, 19px);
+            letter-spacing: 3px;
+            color: var(--accent-teal);
+            cursor: pointer;
+            padding: 6px 14px;
+            border-radius: 12px;
+            transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+        }
+
+        .welcome-sub:hover {
+            background: rgba(56, 189, 248, 0.12);
             color: #fff;
+            transform: scale(1.04);
         }
 
-        .shrek-img-style {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            margin-bottom: 8px;
-            object-fit: cover;
+        /* --- SCENA NA SAMYM DOLE --- */
+        .bottom-rig {
+            width: 100%;
+            max-width: 1120px;
+            pointer-events: none;
+            animation: rigRise 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        /* STOPKA */
-        .footer-text {
-            text-align: center;
-            margin-top: 32px;
-            color: var(--text-muted);
-            font-size: 10px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            opacity: 0.85;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
+        @keyframes rigRise {
+            from { opacity: 0; transform: translateY(34px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .ai-tag {
-            font-size: 9px;
-            color: var(--accent-cyan);
-            letter-spacing: 2px;
-            opacity: 0.9;
-            font-weight: 700;
-            padding: 3px 10px;
-            background: rgba(56, 189, 248, 0.08);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            border-radius: 20px;
-        }
-
-        .netlify-badge {
-            display: inline-block;
-            transition: transform 0.25s ease, filter 0.25s ease;
-            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
-        }
-
-        .netlify-badge:hover {
-            transform: translateY(-2px);
-            filter: drop-shadow(0 4px 12px rgba(56, 189, 248, 0.3));
-        }
-
-        .netlify-badge img {
+        .scene-svg {
+            width: 100%;
+            height: auto;
             display: block;
-            border-radius: 4px;
+            filter: drop-shadow(0 -8px 30px rgba(45, 212, 191, 0.16));
         }
 
-        .shrek-trigger {
-            cursor: pointer;
-            transition: color 0.2s ease;
+        .led-blink { animation: ledPulse 1.6s ease-in-out infinite alternate; }
+        .led-blink-2 { animation: ledPulse 1.05s ease-in-out infinite alternate-reverse; }
+        @keyframes ledPulse { from { opacity: 0.25; } to { opacity: 1; } }
+
+        .fan-spin {
+            transform-origin: 434px 91px;
+            animation: spin360 4s linear infinite;
+        }
+        @keyframes spin360 {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
-        .shrek-trigger:hover {
-            color: #22c55e;
+        .flower-sway {
+            transform-origin: 48px 120px;
+            animation: sway 4.5s ease-in-out infinite alternate;
+        }
+        @keyframes sway {
+            from { transform: rotate(-1.5deg); }
+            to { transform: rotate(1.8deg); }
         }
 
-        @media (max-width: 600px) {
-            .cards-grid {
-                grid-template-columns: 1fr;
-            }
-            .card-full {
-                flex-direction: column;
-                gap: 10px;
-                min-height: 125px;
-            }
-            h1 {
-                font-size: 32px;
-                letter-spacing: 8px;
-            }
-            .cards-container {
-                padding: 14px;
-            }
-            .card {
-                min-height: 120px;
-            }
-            .top-right-changelog {
-                top: 14px;
-                right: 14px;
-                font-size: 10px;
-                padding: 6px 14px;
-            }
+        .radar-ping {
+            transform-origin: 26px 26px;
+            animation: pingWave 2.8s ease-out infinite;
+        }
+        @keyframes pingWave {
+            0% { transform: scale(0.45); opacity: 0.9; }
+            100% { transform: scale(1.65); opacity: 0; }
+        }
+
+        .packet-dot {
+            offset-path: path("M 585 208 C 655 208, 675 186, 745 186");
+            animation: packetFlow 2.2s linear infinite;
+        }
+        .packet-dot-2 {
+            offset-path: path("M 745 186 C 675 186, 655 208, 585 208");
+            animation: packetFlow 2.7s linear infinite 0.9s;
+        }
+        @keyframes packetFlow {
+            0% { offset-distance: 0%; opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { offset-distance: 100%; opacity: 0; }
+        }
+
+        /* --- MODALS & LIGHTBOX --- */
+        .modal { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(3, 8, 13, 0.86); backdrop-filter: blur(14px); }
+        .modal.active { display: flex; justify-content: center; align-items: center; animation: modalIn 0.25s ease forwards; }
+        @keyframes modalIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-content { background: rgba(9, 18, 28, 0.96); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 24px; padding: 28px 22px; text-align: center; max-width: 460px; width: 90%; max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85); animation: popUp 0.3s cubic-bezier(0.22, 1.25, 0.36, 1) forwards; }
+        @keyframes popUp { from { opacity: 0; transform: scale(0.92) translateY(12px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        .modal-view { display: none; flex-direction: column; }
+        .modal-view.active-view { display: flex; }
+        .modal-content h2 { font-size: 19px; margin-bottom: 18px; letter-spacing: 2px; text-transform: uppercase; }
+        .quote { font-size: 15px; font-style: italic; color: #cbd5e1; margin-bottom: 10px; }
+        .quote-author { text-align: right; color: var(--accent-teal); font-size: 12px; margin-bottom: 20px; }
+        .project-btn { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(56, 189, 248, 0.14); color: var(--text-main); padding: 13px 16px; border-radius: 14px; cursor: pointer; text-align: left; margin-bottom: 12px; transition: all 0.2s ease; }
+        .project-btn:hover { background: rgba(56, 189, 248, 0.12); border-color: var(--accent-teal); transform: translateX(4px); }
+        .scrollable-desc { overflow-y: auto; text-align: left; padding-right: 8px; color: #94a3b8; font-size: 12px; line-height: 1.6; margin-bottom: 16px; max-height: 45vh; }
+        .changelog-item { border-left: 2px solid var(--accent-teal); padding-left: 12px; margin-bottom: 14px; }
+        .changelog-version { color: var(--accent-teal); font-weight: 600; font-size: 12px; margin-bottom: 4px; }
+        .changelog-list { list-style: none; font-size: 11px; }
+        .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+        .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; cursor: pointer; transition: transform 0.25s ease; }
+        .gallery img:hover { transform: scale(1.04); }
+        .steam-profile-card { background: rgba(14, 26, 39, 0.85); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 16px; padding: 16px; text-align: left; margin-bottom: 14px; }
+        .steam-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .steam-avatar { width: 54px; height: 54px; border-radius: 12px; border: 2px solid var(--accent-teal); }
+        .steam-status { font-size: 11px; color: #22c55e; }
+        .steam-details { font-size: 11px; color: #94a3b8; display: flex; flex-direction: column; gap: 5px; }
+        .steam-link-btn { display: block; background: linear-gradient(135deg, #1b2838, #2a475e); border: 1px solid #66c0f4; color: #fff; padding: 11px; border-radius: 12px; text-decoration: none; font-size: 12px; margin-bottom: 10px; transition: transform 0.2s ease; }
+        .steam-link-btn:hover { transform: translateY(-2px); }
+        .modal-actions { display: flex; justify-content: center; gap: 10px; }
+        .close-btn, .next-btn { padding: 9px 20px; border-radius: 10px; cursor: pointer; font-size: 12px; border: 1px solid rgba(56, 189, 248, 0.14); transition: all 0.2s ease; }
+        .close-btn { background: rgba(255, 255, 255, 0.06); color: #cbd5e1; }
+        .close-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+        .next-btn { background: #0284c7; color: #fff; border: none; font-weight: 600; }
+        .next-btn:hover { background: #0ea5e9; }
+        .lightbox { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(2, 6, 10, 0.95); justify-content: center; align-items: center; }
+        .lightbox.active { display: flex; }
+        .lightbox-img { max-width: 90%; max-height: 85vh; border-radius: 12px; }
+        .lightbox-close { position: absolute; top: 24px; right: 34px; color: #fff; font-size: 36px; cursor: pointer; }
+
+        @media (max-width: 680px) {
+            body { padding: 16px 12px 0 82px; }
+            .dynamic-island.expanded { width: calc(100vw - 32px); }
+            .welcome-title { letter-spacing: 6px; }
         }
     </style>
 </head>
 <body>
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
     <canvas id="bg-canvas"></canvas>
 
-    <button class="top-right-changelog" onclick="openModal('view-changelog')">
-        <span>📜</span> Changelog
-    </button>
+    <!-- DYNAMIC ISLAND MENU -->
+    <nav class="dynamic-island" id="dynamic-island" aria-label="Dynamic Island Menu">
+        <button class="island-expand-btn" id="island-toggle-top" onclick="toggleIsland()" title="Expand / Collapse">
+            <span>⤢</span>
+            <span class="island-expand-label">Expand menu</span>
+        </button>
 
-    <div class="container">
-        <div class="header">
-            <div class="logo-wrapper">
-                <div class="logo" id="main-logo">✦</div>
-            </div>
-            <div class="title-box">
-                <h1 id="main-title">huster</h1>
-            </div>
-            <div>
-                <span class="subtitle-badge" id="main-subtitle">where do you want to go?</span>
-            </div>
-        </div>
+        <div class="island-items">
+            <a href="https://discord.gg/Djc3atBu" target="_blank" rel="noopener noreferrer" class="island-item">
+                <span class="island-icon">💬</span>
+                <span class="island-meta">
+                    <span class="island-title">Contact</span>
+                    <span class="island-desc">Discord — quick contact</span>
+                </span>
+            </a>
 
-        <div class="cards-container">
-            <div class="cards-grid">
-                <a href="https://discord.gg/Djc3atBu" target="_blank" rel="noopener noreferrer" class="card">
-                    <div class="card-icon">💬</div>
-                    <div class="card-title">Contact</div>
-                </a>
+            <button class="island-item" onclick="openModal('view-quote')">
+                <span class="island-icon">💼</span>
+                <span class="island-meta">
+                    <span class="island-title">Projects</span>
+                    <span class="island-desc">Delta Shield PCB &amp; notes</span>
+                </span>
+            </button>
 
-                <button class="card" onclick="openModal('view-quote')">
-                    <div class="card-icon">💼</div>
-                    <div class="card-title">Projects</div>
-                </button>
+            <a href="https://linktr.ee/hust3r" target="_blank" rel="noopener noreferrer" class="island-item">
+                <span class="island-icon">🔗</span>
+                <span class="island-meta">
+                    <span class="island-title">Linktree</span>
+                    <span class="island-desc">All HUSTER links</span>
+                </span>
+            </a>
 
-                <a href="https://linktr.ee/hust3r" target="_blank" rel="noopener noreferrer" class="card">
-                    <div class="card-icon">🔗</div>
-                    <div class="card-title">Linktree</div>
-                </a>
+            <a href="https://github.com/hust3r" target="_blank" rel="noopener noreferrer" class="island-item">
+                <span class="island-icon">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg" alt="GitHub" style="filter: brightness(0) invert(1);">
+                </span>
+                <span class="island-meta">
+                    <span class="island-title">GitHub</span>
+                    <span class="island-desc">Repositories &amp; scripts</span>
+                </span>
+            </a>
 
-                <a href="https://github.com/hust3r" target="_blank" rel="noopener noreferrer" class="card">
-                    <div class="card-icon">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="GitHub" style="filter: brightness(0) invert(1);">
-                    </div>
-                    <div class="card-title">GitHub</div>
-                </a>
+            <button class="island-item" onclick="openModal('view-steam')">
+                <span class="island-icon">
+                    <img src="https://imgs.search.brave.com/c1c-RqmmTGZPIy7Hr05CaZ1j8Eni8N-wyR4w1wvpzN8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/c2h1dHRlcnN0b2Nr/LmNvbS9pbWFnZS12/ZWN0b3Ivc3RlYW0t/aWNvbi12aWRlby1n/YW1lLWRpZ2l0YWwt/NjAwbnctMjQxMDc2/NTQzOS5qcGc" alt="Steam">
+                </span>
+                <span class="island-meta">
+                    <span class="island-title">Steam</span>
+                    <span class="island-desc">hust3r gaming profile</span>
+                </span>
+            </button>
 
-                <button class="card" onclick="openModal('view-steam')">
-                    <div class="card-icon">
-                        <img src="https://imgs.search.brave.com/c1c-RqmmTGZPIy7Hr05CaZ1j8Eni8N-wyR4w1wvpzN8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/c2h1dHRlcnN0b2Nr/LmNvbS9pbWFnZS12/ZWN0b3Ivc3RlYW0t/aWNvbi12aWRlby1n/YW1lLWRpZ2l0YWwt/NjAwbnctMjQxMDc2/NTQzOS5qcGc" alt="Steam">
-                    </div>
-                    <div class="card-title">Steam</div>
-                </button>
+            <a href="https://www.reddit.com/u/Organic_Ad3169/s/QeS5T2MWJ9" target="_blank" rel="noopener noreferrer" class="island-item">
+                <span class="island-icon">
+                    <img src="https://static.vecteezy.com/system/resources/previews/018/930/474/large_2x/reddit-logo-reddit-icon-transparent-free-png.png" alt="Reddit">
+                </span>
+                <span class="island-meta">
+                    <span class="island-title">Reddit</span>
+                    <span class="island-desc">Threads &amp; community</span>
+                </span>
+            </a>
 
-                <a href="https://www.reddit.com/u/Organic_Ad3169/s/QeS5T2MWJ9" target="_blank" rel="noopener noreferrer" class="card">
-                    <div class="card-icon">
-                        <img src="https://static.vecteezy.com/system/resources/previews/018/930/474/large_2x/reddit-logo-reddit-icon-transparent-free-png.png" alt="Reddit">
-                    </div>
-                    <div class="card-title">Reddit</div>
-                </a>
+            <a href="https://jfuture.jppx.xyz/" target="_blank" rel="noopener noreferrer" class="island-item">
+                <span class="island-icon">
+                    <img src="https://jf.jppx.xyz/i/JFuture_logo" alt="JFuture">
+                </span>
+                <span class="island-meta">
+                    <span class="island-title">JFuture</span>
+                    <span class="island-desc">jfuture.jppx.xyz</span>
+                </span>
+            </a>
 
-                <a href="https://jfuture.jppx.xyz/" target="_blank" rel="noopener noreferrer" class="card">
-                    <div class="card-icon">
-                        <img src="https://jf.jppx.xyz/i/JFuture_logo" alt="JFuture">
-                    </div>
-                    <div class="card-title">JFuture</div>
-                </a>
+            <a href="https://discord.gg/z8pwBvhNy7" target="_blank" rel="noopener noreferrer" class="island-item">
+                <span class="island-icon">
+                    <img src="https://cdn.discordapp.com/splashes/1581929725016805398/9e15ead34fdf18f4fa488ae4526658e3.jpg?size=512" alt="Hollow Monarch">
+                </span>
+                <span class="island-meta">
+                    <span class="island-title">Hollow Monarch</span>
+                    <span class="island-desc">Game Discord server</span>
+                </span>
+            </a>
 
-                <a href="https://discord.gg/z8pwBvhNy7" target="_blank" rel="noopener noreferrer" class="card">
-                    <div class="card-icon">
-                        <img src="https://cdn.discordapp.com/splashes/1581929725016805398/9e15ead34fdf18f4fa488ae4526658e3.jpg?size=512" alt="Hollow Monarch" style="border-radius:50%;object-fit:cover">
-                    </div>
-                    <div class="card-title">Hollow Monarch Discord</div>
-                </a>
-            </div>
-        </div>
+            <button class="island-item" onclick="openModal('view-changelog')">
+                <span class="island-icon">📜</span>
+                <span class="island-meta">
+                    <span class="island-title">Changelog</span>
+                    <span class="island-desc">Site update history</span>
+                </span>
+            </button>
 
-        <div class="footer-text">
-            <div>
-                huster &copy; 2026 all rights reserved &bull; <span class="shrek-trigger" id="shrek-btn" onclick="toggleShrekMode()">shrekmode</span>
-            </div>
-
-            <div class="ai-tag">MADE BY AI</div>
-
-            <a href="https://app.netlify.com/projects/gentle-croissant-939230/deploys" target="_blank" rel="noopener noreferrer" class="netlify-badge">
-                <img src="https://api.netlify.com/api/v1/badges/fb5e3abf-49d2-4ac3-b830-f640a5336c32/deploy-status" alt="Netlify Status">
+            <a href="https://app.netlify.com/projects/gentle-croissant-939230/deploys" target="_blank" rel="noopener noreferrer" class="island-item">
+                <span class="island-icon">▲</span>
+                <span class="island-meta">
+                    <span class="island-title">Netlify Status</span>
+                    <img class="netlify-badge-inline" src="https://api.netlify.com/api/v1/badges/fb5e3abf-49d2-4ac3-b830-f640a5336c32/deploy-status" alt="Netlify Deploy Status">
+                </span>
             </a>
         </div>
 
-        <div id="modal" class="modal">
-            <div class="modal-content">
-                <div id="view-quote" class="modal-view active-view">
-                    <h2>Projekty</h2>
-                    <blockquote class="quote">
-                        "Prędzej skały zaczną srać niż ja tu coś wstawię"
-                    </blockquote>
-                    <p class="quote-author">- huster</p>
-                    <div class="modal-actions">
-                        <button class="close-btn" onclick="closeModal()">Zamknij</button>
-                        <button class="next-btn" onclick="switchView('view-library')">Dalej &rarr;</button>
-                    </div>
-                </div>
+        <button class="island-expand-btn" id="island-toggle-bottom" onclick="toggleIsland()" title="Expand / Collapse">
+            <span>▾</span>
+            <span class="island-expand-label">Collapse menu</span>
+        </button>
+    </nav>
 
-                <div id="view-library" class="modal-view">
-                    <h2>Biblioteka Projektów</h2>
-                    <div class="project-list">
-                        <button class="project-btn" onclick="switchView('view-pcb')">1. PCB</button>
-                    </div>
-                    <div class="modal-actions">
-                        <button class="close-btn" onclick="switchView('view-quote')">&larr; Wróć</button>
-                        <button class="close-btn" onclick="closeModal()">Zamknij</button>
-                    </div>
-                </div>
+    <div class="page-shell">
+        <main class="center-stage">
+            <h1 class="welcome-title">Welcome</h1>
+            <p class="welcome-sub" id="local-ip-label" onclick="copyIP()" title="Click to copy">Guest</p>
+        </main>
 
-                <div id="view-pcb" class="modal-view">
-                    <h2>Projekt PCB</h2>
-                    <div class="scrollable-desc">
-                        <p>Widok na serię wyprodukowanych płytek PCB o nazwie "Delta Shield by Huster 2026©". Jest to adapter zaprojektowany w celu rozszerzenia możliwości sterownika M5StickC-S3 o dodatkowe moduły radiowe. Płytka posiada precyzyjnie opisane złącza goldpin (J10, J11, J12) oraz dedykowane miejsca montażowe dla modułów NRF24 i CC1101, co zostało wyraźnie zaznaczone na soldermasce. Widoczna partia płytek jest gotowa do lutowania i montażu w kolejnych krokach.</p>
-                        <div class="gallery">
-                            <img src="https://files.catbox.moe/2qy0em.jpeg" alt="PCB Image 1" loading="lazy" onclick="openLightbox(this.src)">
-                            <img src="https://files.catbox.moe/br7pfu.jpeg" alt="PCB Image 2" loading="lazy" onclick="openLightbox(this.src)">
-                            <img src="https://files.catbox.moe/at24ik.jpeg" alt="PCB Image 3" loading="lazy" onclick="openLightbox(this.src)">
-                            <img src="https://files.catbox.moe/cjtqcj.jpeg" alt="PCB Image 4" loading="lazy" onclick="openLightbox(this.src)">
-                            <img src="https://files.catbox.moe/uj74ca.jpeg" alt="PCB Image 5" loading="lazy" onclick="openLightbox(this.src)">
-                            <img src="https://files.catbox.moe/8yqk7x.jpeg" alt="PCB Image 6" loading="lazy" onclick="openLightbox(this.src)">
-                            <img src="https://files.catbox.moe/uvxmxc.jpeg" alt="PCB Image 7" loading="lazy" onclick="openLightbox(this.src)">
-                            <img src="https://files.catbox.moe/lmc1g8.jpeg" alt="PCB Image 8" loading="lazy" onclick="openLightbox(this.src)">
-                        </div>
-                    </div>
-                    <div class="modal-actions">
-                        <button class="close-btn" onclick="switchView('view-library')">&larr; Wróć</button>
-                        <button class="close-btn" onclick="closeModal()">Zamknij</button>
-                    </div>
-                </div>
+        <!-- SCENA NA SAMYM DOLE STRONY -->
+        <footer class="bottom-rig" aria-hidden="true">
+            <svg class="scene-svg" viewBox="0 0 1120 265" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="screenGlow" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.32"/>
+                        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.14"/>
+                    </linearGradient>
+                    <linearGradient id="rackBody" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0d1e2e"/>
+                        <stop offset="100%" stop-color="#060e16"/>
+                    </linearGradient>
+                </defs>
 
-                <div id="view-steam" class="modal-view">
-                    <h2>Profil Steam</h2>
-                    <div class="steam-profile-card">
-                        <div class="steam-header">
-                            <img src="https://avatars.steamstatic.com/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_full.jpg" alt="Steam Avatar" class="steam-avatar">
-                            <div class="steam-info">
-                                <h3>hust3r</h3>
-                                <div class="steam-status">Online</div>
-                            </div>
-                        </div>
-                        <div class="steam-details">
-                            <span>🎮 Ostatnio grane: Minecraft / osu! / CS2</span>
-                            <span>🌍 Region: Polska</span>
-                            <span>⭐ Społeczność graczy</span>
-                        </div>
-                    </div>
-                    <a href="https://steamcommunity.com/profiles/76561199473821832/" target="_blank" rel="noopener noreferrer" class="steam-link-btn">
-                        Otwórz pełny profil w Steam &rarr;
-                    </a>
-                    <div class="modal-actions">
-                        <button class="close-btn" onclick="closeModal()">Zamknij</button>
-                    </div>
-                </div>
+                <line x1="0" y1="258" x2="1120" y2="258" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
 
-                <div id="view-changelog" class="modal-view">
-                    <h2>Changelog</h2>
-                    <div class="scrollable-desc">
-                        <div class="changelog-item">
-                            <div class="changelog-version">v3.2 — JFuture</div>
-                            <ul class="changelog-list">
-                                <li>Dodano kafelek JFuture prowadzący do jfuture.jppx.xyz.</li>
-                            </ul>
-                        </div>
-                        <div class="changelog-item">
-                            <div class="changelog-version">v3.1 — Polish & UX</div>
-                            <ul class="changelog-list">
-                                <li>Wyrównano kafelek Hollow Monarch na pełną szerokość z akcentem fioletu.</li>
-                                <li>Dodano zamykanie modali i lightboxa klawiszem ESC.</li>
-                                <li>Shrekmode działa teraz jako przełącznik (on/off).</li>
-                                <li>Lazy loading w galerii PCB oraz rel="noopener noreferrer" w linkach.</li>
-                            </ul>
-                        </div>
-                        <div class="changelog-item">
-                            <div class="changelog-version">v3.0 — Ultra Cyber Glassmorphism</div>
-                            <ul class="changelog-list">
-                                <li>Dodano dynamiczne glowing mesh gradient orby w tle.</li>
-                                <li>Ulepszono efekt rozproszenia i cząsteczek na canvasie.</li>
-                                <li>Nowe wykończenie krawędziowe kart (3D Gloss & Shimmer).</li>
-                                <li>Przycisk Changelog w prawym górnym rogu.</li>
-                                <li>Napis MADE BY AI oraz odznaka Netlify.</li>
-                            </ul>
-                        </div>
-                        <div class="changelog-item">
-                            <div class="changelog-version">v2.0 — Redesign Glassmorphism</div>
-                            <ul class="changelog-list">
-                                <li>Animowane cząsteczki świetlne w tle.</li>
-                                <li>Efekt 3D Tilt dla kart menu.</li>
-                                <li>Galeria projektów PCB z podglądem Lightbox.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="modal-actions">
-                        <button class="close-btn" onclick="closeModal()">Zamknij</button>
-                    </div>
+                <!-- Flowers on left with gentle sway -->
+                <g transform="translate(52, 138)">
+                    <g class="flower-sway">
+                        <path d="M48 78 C44 52, 22 36, 10 22" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M48 78 C54 46, 68 32, 82 18" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M48 78 C48 54, 48 38, 48 24" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="10" cy="20" r="8" fill="#f472b6"/>
+                        <circle cx="48" cy="22" r="9" fill="#38bdf8"/>
+                        <circle cx="83" cy="17" r="8" fill="#c084fc"/>
+                    </g>
+                    <path d="M18 120 L78 120 L68 78 L28 78 Z" fill="#0b2030" stroke="#2dd4bf" stroke-width="2"/>
+                </g>
+
+                <!-- Desk + Ultrawide Monitor + PC Tower -->
+                <g transform="translate(155, 36)">
+                    <rect x="42" y="10" width="320" height="148" rx="12" fill="#07131e" stroke="#38bdf8" stroke-width="2.2"/>
+                    <rect x="54" y="22" width="296" height="118" rx="6" fill="url(#screenGlow)" stroke="#2dd4bf" stroke-opacity="0.4"/>
+                    <text x="72" y="54" fill="#2dd4bf" font-family="Courier New, monospace" font-size="14">huster@homelab ~ $</text>
+                    <rect x="72" y="70" width="170" height="7" rx="3.5" fill="#38bdf8" fill-opacity="0.75"/>
+                    <rect x="72" y="88" width="230" height="7" rx="3.5" fill="#c084fc" fill-opacity="0.68"/>
+                    <rect x="72" y="106" width="128" height="7" rx="3.5" fill="#2dd4bf" fill-opacity="0.68"/>
+                    <rect x="208" y="106" width="10" height="12" fill="#2dd4bf" class="led-blink"/>
+                    <rect x="184" y="158" width="36" height="22" fill="#0c2235" stroke="#38bdf8" stroke-opacity="0.6"/>
+                    <rect x="150" y="178" width="104" height="7" rx="3.5" fill="#38bdf8" fill-opacity="0.65"/>
+
+                    <!-- PC Case with spinning fan -->
+                    <rect x="386" y="34" width="96" height="156" rx="11" fill="url(#rackBody)" stroke="#2dd4bf" stroke-width="2.2"/>
+                    <rect x="400" y="48" width="68" height="86" rx="6" fill="#081826" stroke="#38bdf8" stroke-opacity="0.45"/>
+                    <circle cx="434" cy="91" r="24" stroke="#38bdf8" stroke-opacity="0.8" stroke-dasharray="7 5" stroke-width="2.4" class="fan-spin"/>
+                    <circle cx="434" cy="91" r="8" fill="#2dd4bf" class="led-blink"/>
+                    <circle cx="406" cy="172" r="4" fill="#2dd4bf" class="led-blink"/>
+                    <circle cx="422" cy="172" r="4" fill="#38bdf8" class="led-blink-2"/>
+
+                    <rect x="116" y="187" width="172" height="14" rx="4" fill="#0a1c2b" stroke="#38bdf8" stroke-opacity="0.6"/>
+                    <rect x="0" y="203" width="504" height="14" rx="5" fill="#0d2234" stroke="#38bdf8" stroke-width="2"/>
+                    <rect x="18" y="217" width="14" height="41" rx="3" fill="#081623" stroke="#38bdf8" stroke-opacity="0.4"/>
+                    <rect x="472" y="217" width="14" height="41" rx="3" fill="#081623" stroke="#38bdf8" stroke-opacity="0.4"/>
+                </g>
+
+                <!-- Network cable + two-way packets -->
+                <path d="M 585 208 C 655 208, 675 186, 745 186" stroke="#2dd4bf" stroke-width="3" stroke-dasharray="5 3"/>
+                <circle r="5" fill="#38bdf8" class="packet-dot"/>
+                <circle r="4" fill="#c084fc" class="packet-dot-2"/>
+
+                <!-- Server Rack -->
+                <g transform="translate(748, 28)">
+                    <rect x="0" y="0" width="215" height="230" rx="14" fill="url(#rackBody)" stroke="#38bdf8" stroke-width="2.2"/>
+                    <text x="18" y="24" fill="#7dd3fc" font-family="Courier New, monospace" font-size="11" letter-spacing="2">RACK // 19"</text>
+                    <rect x="16" y="36" width="183" height="38" rx="6" fill="#081826" stroke="#2dd4bf" stroke-opacity="0.5"/>
+                    <rect x="16" y="84" width="183" height="38" rx="6" fill="#081826" stroke="#38bdf8" stroke-opacity="0.5"/>
+                    <rect x="16" y="132" width="183" height="38" rx="6" fill="#081826" stroke="#2dd4bf" stroke-opacity="0.5"/>
+                    <rect x="16" y="180" width="183" height="34" rx="6" fill="#081826" stroke="#38bdf8" stroke-opacity="0.5"/>
+                    <circle cx="32" cy="55" r="4.5" fill="#2dd4bf" class="led-blink"/>
+                    <circle cx="48" cy="55" r="4.5" fill="#38bdf8" class="led-blink-2"/>
+                    <circle cx="32" cy="103" r="4.5" fill="#38bdf8" class="led-blink-2"/>
+                    <circle cx="48" cy="103" r="4.5" fill="#2dd4bf" class="led-blink"/>
+                    <circle cx="32" cy="151" r="4.5" fill="#f472b6" class="led-blink"/>
+                    <circle cx="48" cy="151" r="4.5" fill="#2dd4bf" class="led-blink-2"/>
+                    <line x1="76" y1="50" x2="182" y2="50" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2.5"/>
+                    <line x1="76" y1="60" x2="160" y2="60" stroke="#2dd4bf" stroke-opacity="0.35" stroke-width="2.5"/>
+                    <line x1="76" y1="98" x2="182" y2="98" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2.5"/>
+                    <line x1="76" y1="146" x2="182" y2="146" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2.5"/>
+                </g>
+
+                <!-- Radar / RF beacon with wave -->
+                <g transform="translate(1010, 128)">
+                    <circle cx="26" cy="26" r="22" stroke="#2dd4bf" stroke-opacity="0.55" class="radar-ping"/>
+                    <circle cx="26" cy="26" r="24" stroke="#2dd4bf" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+                    <circle cx="26" cy="26" r="10" stroke="#38bdf8" stroke-opacity="0.7"/>
+                    <circle cx="26" cy="26" r="4" fill="#2dd4bf" class="led-blink"/>
+                    <line x1="26" y1="50" x2="26" y2="130" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
+                </g>
+            </svg>
+        </footer>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div id="view-quote" class="modal-view active-view">
+                <h2>Projects</h2>
+                <blockquote class="quote">"Rocks will poop sooner than I post anything here."</blockquote>
+                <p class="quote-author">- huster</p>
+                <div class="modal-actions">
+                    <button class="close-btn" onclick="closeModal()">Close</button>
+                    <button class="next-btn" onclick="switchView('view-library')">Next &rarr;</button>
                 </div>
             </div>
-        </div>
 
-        <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
-            <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
-            <img id="lightbox-img" class="lightbox-img" src="" alt="Powiększone zdjęcie">
+            <div id="view-library" class="modal-view">
+                <h2>Project Library</h2>
+                <button class="project-btn" onclick="switchView('view-pcb')">1. PCB</button>
+                <div class="modal-actions">
+                    <button class="close-btn" onclick="switchView('view-quote')">&larr; Back</button>
+                    <button class="close-btn" onclick="closeModal()">Close</button>
+                </div>
+            </div>
+
+            <div id="view-pcb" class="modal-view">
+                <h2>PCB Project</h2>
+                <div class="scrollable-desc">
+                    <p>Delta Shield by Huster 2026© — adapter board extending M5StickC-S3 with NRF24 and CC1101 modules.</p>
+                    <div class="gallery">
+                        <img src="https://files.catbox.moe/2qy0em.jpeg" alt="PCB 1" onclick="openLightbox(this.src)">
+                        <img src="https://files.catbox.moe/br7pfu.jpeg" alt="PCB 2" onclick="openLightbox(this.src)">
+                        <img src="https://files.catbox.moe/at24ik.jpeg" alt="PCB 3" onclick="openLightbox(this.src)">
+                        <img src="https://files.catbox.moe/cjtqcj.jpeg" alt="PCB 4" onclick="openLightbox(this.src)">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="close-btn" onclick="switchView('view-library')">&larr; Back</button>
+                    <button class="close-btn" onclick="closeModal()">Close</button>
+                </div>
+            </div>
+
+            <div id="view-steam" class="modal-view">
+                <h2>Steam Profile</h2>
+                <div class="steam-profile-card">
+                    <div class="steam-header">
+                        <img src="https://avatars.steamstatic.com/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_full.jpg" alt="Steam Avatar" class="steam-avatar">
+                        <div>
+                            <h3>hust3r</h3>
+                            <div class="steam-status">Online</div>
+                        </div>
+                    </div>
+                    <div class="steam-details">
+                        <span>🎮 Minecraft / osu! / CS2</span>
+                        <span>🌍 Poland</span>
+                    </div>
+                </div>
+                <a href="https://steamcommunity.com/profiles/76561199473821832/" target="_blank" rel="noopener noreferrer" class="steam-link-btn">Open in Steam &rarr;</a>
+                <div class="modal-actions"><button class="close-btn" onclick="closeModal()">Close</button></div>
+            </div>
+
+            <div id="view-changelog" class="modal-view">
+                <h2>Changelog</h2>
+                <div class="scrollable-desc">
+                    <div class="changelog-item">
+                        <div class="changelog-version">v4.6 — Clean Center</div>
+                        <ul class="changelog-list">
+                            <li>• Removed the Tailscale status pill above Welcome.</li>
+                        </ul>
+                    </div>
+                    <div class="changelog-item">
+                        <div class="changelog-version">v4.5 — Animations &amp; Polished Island</div>
+                        <ul class="changelog-list">
+                            <li>• Added gradient border, shimmer sweep, and spring hover animations to Dynamic Island items.</li>
+                            <li>• Animated spinning PC fan, swaying flowers, two-way network packets, and radar ping wave.</li>
+                            <li>• Added click-to-copy local IP / Guest badge.</li>
+                            <li>• Smooth animated topographic wave lines on the background canvas.</li>
+                        </ul>
+                    </div>
+                    <div class="changelog-item">
+                        <div class="changelog-version">v4.4 — Bottom Rig &amp; Packet Flow</div>
+                        <ul class="changelog-list">
+                            <li>• Anchored desk, PC, server rack, flowers, and RF beacon directly to the bottom edge.</li>
+                            <li>• Added animated network packet flow between PC and rack.</li>
+                        </ul>
+                    </div>
+                    <div class="changelog-item">
+                        <div class="changelog-version">v4.3 — Dark Scrollbar &amp; Desk Scene</div>
+                        <ul class="changelog-list">
+                            <li>• Fixed white scrollbar with dark cyber theme.</li>
+                            <li>• Added center illustration with flowers, PC desk, monitor, and server rack.</li>
+                        </ul>
+                    </div>
+                    <div class="changelog-item">
+                        <div class="changelog-version">v4.2 — Full English &amp; Netlify Status</div>
+                        <ul class="changelog-list">
+                            <li>• Fixed duplicate greeting: "Welcome" + local IP / "Guest".</li>
+                            <li>• Translated entire site and modals to English.</li>
+                            <li>• Added Changelog and live Netlify Status inside Dynamic Island.</li>
+                        </ul>
+                    </div>
+                    <div class="changelog-item">
+                        <div class="changelog-version">v4.1 — Minimal Center</div>
+                        <ul class="changelog-list">
+                            <li>• Removed center cards; kept left Dynamic Island.</li>
+                            <li>• Added center Welcome text with local IP detection (fallback: welcome guest).</li>
+                        </ul>
+                    </div>
+                    <div class="changelog-item">
+                        <div class="changelog-version">v4.0 — Topo &amp; Dynamic Island</div>
+                        <ul class="changelog-list">
+                            <li>• Topographic background with grid and dots.</li>
+                            <li>• Left Dynamic Island with icons and top/bottom expand controls.</li>
+                            <li>• Added JFuture tile and menu entry.</li>
+                        </ul>
+                    </div>
+                    <div class="changelog-item">
+                        <div class="changelog-version">v3.2 — JFuture</div>
+                        <ul class="changelog-list">
+                            <li>• Added JFuture tile linking to jfuture.jppx.xyz.</li>
+                        </ul>
+                    </div>
+                    <div class="changelog-item">
+                        <div class="changelog-version">v3.1 — Polish &amp; UX</div>
+                        <ul class="changelog-list">
+                            <li>• Aligned Hollow Monarch tile to full width with purple accent.</li>
+                            <li>• Added ESC key support for closing modals and lightbox.</li>
+                            <li>• Turned shrekmode into an on/off toggle.</li>
+                            <li>• Added lazy loading to PCB gallery and rel="noopener noreferrer" to links.</li>
+                        </ul>
+                    </div>
+                    <div class="changelog-item">
+                        <div class="changelog-version">v3.0 — Ultra Cyber Glassmorphism</div>
+                        <ul class="changelog-list">
+                            <li>• Added dynamic glowing mesh gradient orbs in the background.</li>
+                            <li>• Improved canvas particle spread and dispersion.</li>
+                            <li>• New card edge finish (3D Gloss &amp; Shimmer).</li>
+                            <li>• Added Changelog button in top-right corner.</li>
+                            <li>• Added MADE BY AI label and Netlify badge.</li>
+                        </ul>
+                    </div>
+                    <div class="changelog-item">
+                        <div class="changelog-version">v2.0 — Redesign Glassmorphism</div>
+                        <ul class="changelog-list">
+                            <li>• Animated light particles in the background.</li>
+                            <li>• 3D Tilt effect for menu cards.</li>
+                            <li>• PCB project gallery with Lightbox preview.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-actions"><button class="close-btn" onclick="closeModal()">Close</button></div>
+            </div>
         </div>
     </div>
 
+    <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+        <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+        <img id="lightbox-img" class="lightbox-img" src="" alt="Preview">
+    </div>
+
     <script>
+        /* ANIMATED TOPOGRAPHIC BACKGROUND */
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
-        let particles = [];
+        let phase = 0;
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
         }
-        window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
 
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.vx = (Math.random() - 0.5) * 0.35;
-                this.vy = (Math.random() - 0.5) * 0.35;
-                this.radius = Math.random() * 1.5 + 0.5;
-                this.alpha = Math.random() * 0.4 + 0.15;
+        function drawTopoBackground() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.fillStyle = '#061118';
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.05)';
+            ctx.lineWidth = 1;
+            const gridSize = 96;
+            for (let x = 0; x < w; x += gridSize) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+            for (let y = 0; y < h; y += gridSize) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+            ctx.fillStyle = 'rgba(125, 211, 252, 0.14)';
+            for (let x = 16; x < w; x += 28) {
+                for (let y = 16; y < h; y += 28) { ctx.fillRect(x, y, 1.3, 1.3); }
             }
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-            }
-            draw() {
+
+            const layers = 9;
+            for (let l = 0; l < layers; l++) {
                 ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(56, 189, 248, ${this.alpha})`;
-                ctx.fill();
-            }
-        }
-
-        const particleCount = window.innerWidth < 600 ? 22 : 42;
-        for (let i = 0; i < particleCount; i++) {
-            particles.push(new Particle());
-        }
-
-        function animateCanvas() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 110) {
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.strokeStyle = `rgba(56, 189, 248, ${0.12 * (1 - dist / 110)})`;
-                        ctx.lineWidth = 0.5;
-                        ctx.stroke();
-                    }
+                const baseY = (h / (layers - 1)) * l;
+                const hueAlpha = 0.14 + (l % 3) * 0.11;
+                ctx.strokeStyle = l % 2 === 0 ? `rgba(45, 212, 191, ${hueAlpha})` : `rgba(56, 189, 248, ${hueAlpha})`;
+                ctx.lineWidth = l % 3 === 0 ? 1.8 : 1.1;
+                for (let x = 0; x <= w; x += 20) {
+                    const y = baseY
+                        + Math.sin(x * 0.006 + l * 0.9 + phase) * 56
+                        + Math.cos(x * 0.013 - l * 1.4 - phase * 0.7) * 26
+                        + Math.sin(x * 0.025 + l * 2.2 + phase * 0.5) * 12;
+                    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
                 }
+                ctx.stroke();
             }
-            requestAnimationFrame(animateCanvas);
+            phase += 0.006;
+            requestAnimationFrame(drawTopoBackground);
         }
-        animateCanvas();
+        drawTopoBackground();
 
-        const cards = document.querySelectorAll('.card');
-        cards.forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                card.style.setProperty('--mouse-x', `${x}px`);
-                card.style.setProperty('--mouse-y', `${y}px`);
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                const rotateX = ((y - centerY) / centerY) * -8;
-                const rotateY = ((x - centerX) / centerX) * 8;
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-            });
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-            });
-        });
+        /* LOCAL IP DETECTION + CLICK TO COPY */
+        function detectLocalIP() {
+            const label = document.getElementById('local-ip-label');
+            const RTCPeerConnection = window.RTCPeerConnection || window.mozRTCPeerConnection || window.webkitRTCPeerConnection;
+            if (!RTCPeerConnection) return;
+            try {
+                const pc = new RTCPeerConnection({ iceServers: [] });
+                pc.createDataChannel('');
+                let resolved = false;
+                pc.onicecandidate = (event) => {
+                    if (!event.candidate || resolved) return;
+                    const match = event.candidate.candidate.match(/(\d{1,3}(?:\.\d{1,3}){3})/);
+                    if (match) {
+                        const ip = match[1];
+                        if (ip.startsWith('192.168.') || ip.startsWith('10.') || /^172\.(1[6-9]|2\d|3[0-1])\./.test(ip)) {
+                            resolved = true;
+                            label.textContent = ip;
+                            pc.close();
+                        }
+                    }
+                };
+                pc.createOffer().then((offer) => pc.setLocalDescription(offer)).catch(() => {});
+                setTimeout(() => { if (!resolved) { label.textContent = 'Guest'; pc.close(); } }, 1200);
+            } catch (_) { label.textContent = 'Guest'; }
+        }
+        detectLocalIP();
 
-        function openModal(viewId = 'view-quote') {
-            document.getElementById('modal').classList.add('active');
-            switchView(viewId);
+        function copyIP() {
+            const label = document.getElementById('local-ip-label');
+            const text = label.textContent;
+            if (!navigator.clipboard) return;
+            navigator.clipboard.writeText(text).then(() => {
+                label.textContent = 'Copied!';
+                setTimeout(() => { label.textContent = text; }, 900);
+            }).catch(() => {});
         }
 
-        function closeModal() {
-            document.getElementById('modal').classList.remove('active');
+        function toggleIsland() {
+            const island = document.getElementById('dynamic-island');
+            const expanded = island.classList.toggle('expanded');
+            document.getElementById('island-toggle-top').querySelector('.island-expand-label').textContent = expanded ? 'Collapse menu' : 'Expand menu';
+            document.getElementById('island-toggle-bottom').querySelector('.island-expand-label').textContent = expanded ? 'Collapse menu' : 'Expand menu';
         }
-
+        function openModal(viewId = 'view-quote') { document.getElementById('modal').classList.add('active'); switchView(viewId); }
+        function closeModal() { document.getElementById('modal').classList.remove('active'); }
         function switchView(viewId) {
-            document.querySelectorAll('.modal-view').forEach(view => view.classList.remove('active-view'));
+            document.querySelectorAll('.modal-view').forEach(v => v.classList.remove('active-view'));
             const target = document.getElementById(viewId);
             if (target) target.classList.add('active-view');
         }
-
-        function openLightbox(imageSrc) {
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightbox-img');
-            lightboxImg.src = imageSrc;
-            lightbox.classList.add('active');
+        function openLightbox(src) { document.getElementById('lightbox-img').src = src; document.getElementById('lightbox').classList.add('active'); }
+        function closeLightbox(e) {
+            const lb = document.getElementById('lightbox');
+            if (!e || e.target === lb || e.target.classList.contains('lightbox-close')) lb.classList.remove('active');
         }
-
-        function closeLightbox(event) {
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightbox-img');
-            if (!event || event.target === lightbox || event.target.classList.contains('lightbox-close')) {
-                lightbox.classList.remove('active');
-                setTimeout(() => { lightboxImg.src = ''; }, 250);
-            }
-        }
-
-        window.addEventListener('click', (event) => {
-            if (event.target === document.getElementById('modal')) closeModal();
-        });
-
-        window.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') {
-                if (document.getElementById('lightbox').classList.contains('active')) {
-                    closeLightbox();
-                } else {
-                    closeModal();
-                }
-            }
-        });
-
-        let shrekActive = false;
-        let savedState = null;
-
-        function toggleShrekMode() {
-            if (shrekActive && savedState) {
-                document.body.style.background = '';
-                document.body.style.backgroundSize = '';
-                document.getElementById('main-title').innerText = savedState.title;
-                document.getElementById('main-subtitle').innerText = savedState.subtitle;
-                document.getElementById('main-logo').innerHTML = savedState.logo;
-                document.querySelector('.cards-grid').innerHTML = savedState.grid;
-                document.getElementById('shrek-btn').innerText = 'shrekmode';
-                shrekActive = false;
-                return;
-            }
-
-            savedState = {
-                title: document.getElementById('main-title').innerText,
-                subtitle: document.getElementById('main-subtitle').innerText,
-                logo: document.getElementById('main-logo').innerHTML,
-                grid: document.querySelector('.cards-grid').innerHTML
-            };
-
-            const shrekImageUrl = 'https://files.catbox.moe/tsr78c.jpeg';
-            document.body.style.background = `url('${shrekImageUrl}') no-repeat center center fixed`;
-            document.body.style.backgroundSize = 'cover';
-            document.getElementById('main-title').innerText = 'SHREK';
-            document.getElementById('main-subtitle').innerText = 'GET OUT OF MY SWAMP!';
-            document.getElementById('main-logo').innerHTML = `<img src="${shrekImageUrl}" style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover;">`;
-
-            document.querySelectorAll('.card-icon').forEach(icon => {
-                icon.innerHTML = `<img src="${shrekImageUrl}" class="shrek-img-style">`;
-            });
-            document.querySelectorAll('.card-title').forEach(title => {
-                title.innerText = 'Shrek';
-            });
-            document.getElementById('shrek-btn').innerText = 'wyłącz shrekmode';
-            shrekActive = true;
-        }
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeLightbox(); closeModal(); } });
     </script>
 </body>
 </html>
